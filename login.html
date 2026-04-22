@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Electronoid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --bg: #f8fafc;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --success: #10b981;
+      --danger: #ef4444;
+      --radius: 12px;
+      --shadow: 0 10px 25px rgba(0,0,0,0.08);
+      --transition: all 0.25s ease;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji';
+      background: linear-gradient(135deg, #e0e7ff, #f8fafc);
+      display: grid;
+      place-items: center;
+      color: var(--text);
+    }
+    .card {
+      width: min(92vw, 420px);
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 22px 22px 10px 22px;
+      text-align: center;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      margin-bottom: 8px;
+    }
+    .brand i { font-size: 20px; }
+    .title { font-size: 22px; font-weight: 700; margin: 4px 0 6px; }
+    .subtitle { color: var(--muted); font-size: 14px; }
+
+    .card-body { padding: 22px; }
+    .field { margin-bottom: 14px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    .input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      outline: none;
+      transition: var(--transition);
+      font-size: 14px;
+      background: #f9fafb;
+    }
+    .input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 4px rgba(29,78,216,0.08); }
+
+    .row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0 14px;
+      font-size: 13px; color: var(--muted);
+    }
+    .row a { color: var(--primary); text-decoration: none; }
+    .row a:hover { text-decoration: underline; }
+
+    .btn {
+      width: 100%;
+      padding: 12px 14px;
+      border: none;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      font-size: 15px;
+    }
+    .btn:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 10px 16px rgba(29,78,216,0.25); }
+
+    .alt {
+      text-align: center; font-size: 13px; color: var(--muted); margin-top: 14px;
+    }
+    .alt a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .alt a:hover { text-decoration: underline; }
+
+    .note { display: none; margin-top: 10px; font-size: 13px; }
+    .note.show { display: block; }
+    .note.success { color: var(--success); }
+    .note.error { color: var(--danger); }
+
+    .footer-links { text-align:center; padding: 0 22px 18px; font-size:12px; color: var(--muted); }
+    .footer-links a { color: var(--muted); text-decoration:none; margin: 0 6px; }
+    .footer-links a:hover { color: var(--primary); }
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-labelledby="login-title">
+    <header class="card-header">
+      <a class="brand" href="index.html" aria-label="Back to home">
+        <i class="fas fa-bolt"></i>
+        <span>Electronoid</span>
+      </a>
+      <div class="title" id="login-title">Welcome back</div>
+      <div class="subtitle">Sign in to continue</div>
+    </header>
+
+    <section class="card-body">
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="username">Email</label>
+          <input id="username" name="username" type="email" class="input" required autocomplete="username" />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" class="input" required autocomplete="current-password" />
+        </div>
+        <div class="row">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+            <input type="checkbox" id="remember" /> Remember me
+          </label>
+          <a href="#" onclick="alert('Password reset flow not implemented.');return false;">Forgot password?</a>
+        </div>
+        <button class="btn" type="submit"><i class="fas fa-right-to-bracket" style="margin-right:8px"></i>Sign In</button>
+        <div id="formNote" class="note" role="status" aria-live="polite"></div>
+      </form>
+      <div class="alt">Don't have an account? <a href="signup.html">Create one</a></div>
+    </section>
+
+    <div class="footer-links">
+      <a href="index.html">Home</a> •
+      <a href="products.html">Products</a> •
+      <a href="contact.html">Contact</a>
+    </div>
+  </main>
+
+  <script>
+  (function() {
+  const form = document.getElementById('loginForm');
+  const note = document.getElementById('formNote');
+
+  function show(msg, type='info') {
+    note.textContent = msg;
+    note.className = `note show ${type}`;
+    console.log('[UI]', type, msg);
+  }
+
+  function timeout(ms) {
+    return new Promise((_, rej) => setTimeout(() => rej(new Error('Timeout')), ms));
+  }
+
+  async function pingHealth(base) {
+    const url = `${base}/api/health`;
+    try {
+      const resp = await Promise.race([
+        fetch(url, { method: 'GET', credentials: 'include' }),
+        timeout(2000)
+      ]);
+      return resp && resp.ok;
+    } catch (err) {
+      console.warn('Health check failed for', base, err);
+      return false;
+    }
+  }
+
+  async function pickApiBase() {
+    const candidates = [
+      'http://localhost:5001',
+      'http://127.0.0.1:5001',
+      'http://localhost:5000',
+      'http://127.0.0.1:5000'
+    ];
+    for (const base of candidates) {
+      if (await pingHealth(base)) return base;
+    }
+    return null;
+  }
+
+  async function loginToBackend(apiBase, emailOrUsername, password) {
+    const payload = { email: emailOrUsername, username: emailOrUsername, password };
+    console.log('Login request ->', apiBase + '/api/auth/login', payload);
+    const resp = await fetch(`${apiBase}/api/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      mode: 'cors',
+      credentials: 'include',
+      body: JSON.stringify(payload)
+    });
+
+    const text = await resp.text().catch(() => '');
+    let data;
+    try { data = text ? JSON.parse(text) : {}; } catch (e) { data = { raw: text }; }
+    console.log('Login response status:', resp.status, 'body:', data);
+
+    if (!resp.ok) {
+      const serverMsg = data && (data.message || data.error || data.raw) ;
+      throw new Error(serverMsg || `Login failed (${resp.status})`);
+    }
+    return data;
+  }
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    const email = (document.getElementById('username').value || '').trim();
+    const password = (document.getElementById('password').value || '').trim();
+    const remember = document.getElementById('remember').checked;
+
+    if (!email || !password) {
+      show('Please enter both email/username and password.', 'error');
+      return;
+    }
+
+    try {
+      show('Signing in...', 'info');
+      const apiBase = await pickApiBase();
+      if (!apiBase) {
+        show('Cannot reach backend API on localhost: ensure the server is running.', 'error');
+        return;
+      }
+
+      const result = await loginToBackend(apiBase, email.toLowerCase(), password);
+      console.log('Authenticated user:', result);
+      const isAdmin = !!(result && result.user && result.user.is_admin);
+      const user = { email, loggedInAt: new Date().toISOString(), remember, authenticated: true, is_admin: isAdmin };
+      localStorage.setItem('electronoid_user', JSON.stringify(user));
+      show('Logged in successfully. Redirecting...', 'success');
+      setTimeout(() => { window.location.href = isAdmin ? '/admin' : 'products.html'; }, 600);
+    } catch (err) {
+      show(err.message || 'Login failed', 'error');
+      console.error('Login error:', err);
+    }
+  });
+})();
+
+  </script>
+</body>
+</html>

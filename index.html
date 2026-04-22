@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electronics - Your Tech Destination</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Link to the external CSS file for the Homepage -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <h1>Electronics</h1>
+                    </a>
+                </div>
+                
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="index.html" class="active">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="deals.html">Deals</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Cart</a></li>
+                        <li><a href="cart.html">Contact</a></li>
+                    </ul>
+                </nav>
+                <!-- Search Section -->
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" class="search-input" placeholder="Search products..." id="search-input">
+                        <button class="search-button">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </div>
+               <div class="header-actions">
+                    <div class="action-icons">
+                        <a href="login.html" aria-label="User Profile"><i class="fas fa-user"></i></a>
+                        <a href="wishlist.html" class="wishlist-icon" aria-label="Wishlist">
+                            <i class="fas fa-heart"></i>
+                            <span class="wishlist-count">0</span>
+                        </a>
+                        <a href="cart.html" class="cart-icon" aria-label="Shopping Cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </div>
+                </div>
+                <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <div class="page-header-content">
+                <h1 class="page-title">Welcome to Electronics</h1>
+                <div class="breadcrumb">
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <p class="hero-subtitle">New Arrivals</p>
+                <h2 class="hero-title">Experience the Future of Tech</h2>
+                <p class="hero-description">Discover cutting-edge gadgets and electronics designed to elevate your lifestyle.</p>
+                <div class="hero-actions">
+                    <a href="products.html" class="btn btn-primary" id="hero-shop-now">Shop Now</a>
+                    <a href="about.html" class="btn btn-outline" id="hero-learn-more">Learn More</a>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <img src="https://img.freepik.com/free-vector/isometric-e-commerce-concept_52683-39811.jpg?ga=GA1.1.1892522218.1758737759&semt=ais_hybrid&w=740&q=80" 
+                     alt="Futuristic Tech" />
+            </div>
+        </div>
+        <!-- Interactive Background Elements -->
+        <div class="particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        <div class="hero-shapes">
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+        </div>
+        <!-- Floating Icons -->
+        <div class="floating-icons">
+            <i class="fas fa-mobile-alt"></i>
+            <i class="fas fa-laptop-code"></i>
+            <i class="fas fa-headphones-alt"></i>
+            <i class="fas fa-robot"></i>
+        </div>
+    </section>
+    <!-- Fixed Featured Products Section -->
+    <section class="featured-products">
+        <div class="container">
+            <h2 class="section-title">Featured Products</h2>
+            <div class="products-grid" id="featured-products-container">
+                <div class="loading-spinner">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading featured products...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Categories Section -->
+    <section class="home-categories-section">
+        <div class="container">
+            <h2 class="section-title">Explore Categories</h2>
+            <div class="home-categories-grid">
+                <div class="category-card" data-category-name="smartphones">
+                    <img src="https://primeprogressng.com/wp-content/uploads/2025/01/Toms-guide.jpg" alt="Smartphones">
+                    <h3>Smartphones</h3>
+                    <p>Powerful communication devices</p>
+                    <a href="products.html?category=smartphones" class="btn btn-sm btn-primary">Shop Now</a>
+                </div>
+                <div class="category-card" data-category-name="laptops">
+                    <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Laptops">
+                    <h3>Laptops</h3>
+                    <p>Productivity on the go</p>
+                    <a href="products.html?category=laptops" class="btn btn-sm btn-primary">Shop Now</a>
+                </div>
+            </div>
+            <div class="section-cta">
+                <a href="categories.html" class="btn btn-outline" id="view-all-categories">View All Categories</a>
+            </div>
+        </div>
+    </section>
+    <!-- CTA Banner Section -->
+    <section class="cta-banner">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">Don't Miss Out on Our Latest Deals!</h2>
+                <p class="cta-description">Limited time offers on your favorite electronics. Shop now and save big!</p>
+                <a href="deals.html" class="btn btn-primary" id="explore-deals">Explore Deals</a>
+            </div>
+        </div>
+    </section>
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2>Stay Updated with Electronics</h2>
+                <p>Subscribe to our newsletter for the latest products, exclusive deals, and tech news.</p>
+                <form class="newsletter-form" id="newsletter-form">
+                    <input type="email" name="email" id="newsletter-email" placeholder="Enter your email address" required>
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </form>
+                <div id="newsletter-message" class="form-message" style="display: none;"></div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Electronics</h3>
+                    <p>Your trusted destination for cutting-edge electronics and tech gadgets.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/electronoid" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.twitter.com/electronoid" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/electronoid" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/electronoid" target="_blank" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="products.html?category=smartphones">Smartphones</a></li>
+                        <li><a href="products.html?category=laptops">Laptops</a></li>
+                        <li><a href="products.html?category=tablets">Tablets</a></li>
+                        <li><a href="products.html?category=headphones">Headphones</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">Warranty</a></li>
+                        <li><a href="#">Order Status</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Bole27 adiss abeba</li>
+                        <li><i class="fas fa-phone"></i> (+251)9874142 45</li>
+                        <li><i class="fas fa-envelope"></i> ftalewabate@23electronoid.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Electronics. All rights reserved.</p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fab fa-cc-apple-pay"></i>
+                </div>
+            </div>
+        </div>
+        <div id="orderModal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); align-items:center; justify-content:center;">
+            <div style="background:#fff; padding:20px; border-radius:10px; width:300px; box-shadow:0 0 20px rgba(0,0,0,0.2);">
+                <h3 style="margin-top:0;">Confirm your order</h3>
+                <label>Email:</label>
+                <input type="email" id="orderEmail" style="width:100%; padding:8px; margin-bottom:10px;">
+                <label>Password:</label>
+                <input type="password" id="orderPassword" style="width:100%; padding:8px; margin-bottom:10px;">
+                <button id="confirmOrderBtn" style="width:100%; padding:10px; background:#1d4ed8; color:white; border:none; border-radius:6px;">Confirm</button>
+                <button id="cancelOrderBtn" style="width:100%; padding:8px; background:#ccc; margin-top:6px; border:none; border-radius:6px;">Cancel</button>
+                <p id="orderMessage" style="margin-top:10px; color:#e11d48; font-size:14px;"></p>
+            </div>
+        </div>
+    </footer>
+    <!-- JavaScript -->
+    <script src="index.js"></script>
+    <script src="interactive-bg.js"></script>
+</body>
+</html>

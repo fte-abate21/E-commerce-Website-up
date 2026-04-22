@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Categories - Electronics</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Link to the external CSS file for the Categories page -->
+   <link rel="stylesheet" href="categories.css">
+
+   <!-- Add global configuration -->
+   <script>
+        // Global configuration for all pages
+        window.APP_CONFIG = {
+            API_BASE_URL: 'http://localhost:5001/api'
+        };
+    </script>
+
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <h1>Electronics</h1>
+                    </a>
+                </div>
+                
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="categories.html" class="active">Categories</a></li>
+                        <li><a href="deals.html">Deals</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                    </ul>
+                </nav> 
+                 <div class="header-actions">
+                    <div class="action-icons">
+                        <a href="login.html" aria-label="User Profile"><i class="fas fa-user"></i></a>
+                        <a href="wishlist.html" class="wishlist-icon" aria-label="Wishlist">
+                            <i class="fas fa-heart"></i>
+                            <span class="wishlist-count">0</span>
+                        </a>
+                        <a href="cart.html" class="cart-icon" aria-label="Shopping Cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </div>
+                </div>
+                <button class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <div class="papyge-header-content">
+                <h1 class="page-title">Product Categories</h1>
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span>/</span>
+                    <span>Categories</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <div class="container">
+            <div class="categories-grid">
+                <div class="category-card" data-category-name="Smartphones">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Smartphones">
+                    </div>
+                    <div class="category-info">
+                        <h3>Smartphones</h3>
+                        <p>Latest models from top brands with cutting-edge technology</p>
+                        <span class="product-count">10 Products</span>
+                        <a href="products.html?category=smartphones" class="btn btn-primary view-category-btn">View All</a>
+                    </div>
+                </div>
+                
+                <div class="category-card" data-category-name="Laptops & Computers">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Laptops">
+                    </div>
+                    <div class="category-info">
+                        <h3>Laptops & Computers</h3>
+                        <p>Powerful machines for work, gaming, and creativity</p>
+                        <span class="product-count">10 Products</span>
+                        <a href="products.html?category=laptops" class="btn btn-primary view-category-btn">View All</a>
+                    </div>
+                </div>
+                
+                <div class="category-card" data-category-name="Smart Watches">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Smart Watches">
+                    </div>
+                    <div class="category-info">
+                        <h3>Smart Watches</h3>
+                        <p>Track your fitness and stay connected on the go</p>
+                        <span class="product-count">10 Products</span>
+                        <a href="products.html?category=wearables" class="btn btn-primary view-category-btn">View All</a>
+                    </div>
+                </div>
+                
+                <div class="category-card" data-category-name="Headphones">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Headphones">
+                    </div>
+                    <div class="category-info">
+                        <h3>Headphones</h3>
+                        <p>Immerse yourself in crystal clear audio experience</p>
+                        <span class="product-count">10 Products</span>
+                        <a href="products.html?category=headphones" class="btn btn-primary view-category-btn">View All</a>
+                    </div>
+                </div>
+                
+                <div class="category-card" data-category-name="Tablets">
+                    <div class="category-image">
+                        <img src="https://img.freepik.com/free-photo/digital-tablet-with-blank-screen-wooden-table_53876-97091.jpg?semt=ais_hybrid&w=740" alt="Tablets">
+                    </div>
+                    <div class="category-info">
+                        <h3>Tablets</h3>
+                        <p>Perfect blend of portability and performance</p>
+                        <span class="product-count">10 Products</span>
+                        <a href="products.html?category=tablets" class="btn btn-primary view-category-btn">View All</a>
+                    </div>
+                </div>
+                
+                <div class="category-card" data-category-name="Cameras">
+                    <div class="category-image">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFWw9yi5WbqTcZaBpXYJc3ifcVXDRAIJKYmA&s" alt="Cameras">
+                    </div>
+                    <div class="category-info">
+                        <h3>Cameras</h3>
+                        <p>Capture life's moments with stunning clarity</p>
+                        <span class="product-count">10 Products</span>
+                        <a href="products.html?category=cameras" class="btn btn-primary view-category-btn">View All</a>
+                    </div>
+                </div>
+                
+                <div class="category-card" data-category-name="Gaming">
+                    <div class="category-image">
+                        <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Gaming">
+                    </div>
+                    <div class="category-info">
+                        <h3>Gaming</h3>
+                        <p>Next-gen consoles, accessories, and gaming gear</p>
+                        <span class="product-count">10 Products</span>
+                        <a href="products.html?category=gaming" class="btn btn-primary view-category-btn">View All</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-products">
+        <div class="container">
+            <h2 class="section-title">Popular Products</h2>
+            <div class="products-grid" id="popular-products-grid">
+                <!-- Products will be loaded dynamically from backend -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1611791484670-ce19b801d192?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Premium Smartphone">
+                        <div class="product-badge">New</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>UltraVision Pro Phone</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(10)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">$899.99</span>
+                            <span class="original-price">$999.99</span>
+                        </div>
+                        <button class="btn btn-primary add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1541807084-5c52b6b3adef?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Laptop">
+                    </div>
+                    <div class="product-info">
+                        <h3>QuantumBook Laptop</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span>(10)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">$1,299.99</span>
+                        </div>
+                        <button class="btn btn-primary add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Headphones">
+                        <div class="product-badge">Sale</div>
+                    </div>
+                    <div class="product-info">
+                        <h3>SoundMax Pro Headphones</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="far fa-star"></i>
+                            <span>(64)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">$199.99</span>
+                            <span class="original-price">$249.99</span>
+                        </div>
+                        <button class="btn btn-primary add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Smart Watch">
+                    </div>
+                    <div class="product-info">
+                        <h3>SmartTime Pro Watch</h3>
+                        <div class="product-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span>(42)</span>
+                        </div>
+                        <div class="product-price">
+                            <span class="current-price">$349.99</span>
+                        </div>
+                        <button class="btn btn-primary add-to-cart">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section-cta">
+                <a href="products.html" class="btn btn-outline">View All Products</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Electronics</h3>
+                    <p>Your trusted destination for cutting-edge electronics and tech gadgets.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/electronoid" target="_blank" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.twitter.com/electronoid" target="_blank" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://www.instagram.com/electronoid" target="_blank" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.youtube.com/electronoid" target="_blank" aria-label="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="products.html">Smartphones</a></li>
+                        <li><a href="products.html">Laptops</a></li>
+                        <li><a href="products.html">Tablets</a></li>
+                        <li><a href="products.html">Headphones</a></li>
+
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">Warranty</a></li>
+                        <li><a href="#">Order Status</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Bole27 adiss abeba</li>
+                        <li><i class="fas fa-phone"></i>(+2519)874142 45</li>
+                        <li><i class="fas fa-envelope"></i> ftalewabate@23electronoid.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Electronics. All rights reserved.</p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fab fa-cc-apple-pay"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Global/Shared JavaScript functionality -->
+    <script src="index.js"></script>
+    <!-- Page-specific JavaScript functionality -->
+    <script src="categories.js"></script>
+
+</body>
+</html>

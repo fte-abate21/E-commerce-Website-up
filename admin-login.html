@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login - Electronoid</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 1rem;
+    }
+    .login-container {
+      background: white; padding: 2.5rem; border-radius: 15px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+      width: 100%; max-width: 450px; position: relative;
+    }
+    .login-container::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+    }
+    .login-header { text-align: center; margin-bottom: 2rem; }
+    .login-header h1 { color: #2d3748; margin-bottom: 0.5rem; font-size: 1.8rem; font-weight: 700; }
+    .login-header p { color: #718096; font-size: 0.95rem; }
+    .form-group { margin-bottom: 1.5rem; }
+    .form-group label {
+      display: block; margin-bottom: 0.5rem;
+      color: #4a5568; font-weight: 600; font-size: 0.9rem;
+    }
+    .form-group input {
+      width: 100%; padding: 0.875rem; border: 2px solid #e2e8f0;
+      border-radius: 8px; font-size: 1rem;
+      background: #fafafa; transition: all 0.3s ease;
+    }
+    .form-group input:focus {
+      outline: none; border-color: #667eea; background: white;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    .login-btn {
+      width: 100%; padding: 0.875rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white; border: none; border-radius: 8px;
+      font-size: 1rem; font-weight: 600;
+      cursor: pointer; transition: all 0.3s ease;
+      position: relative; overflow: hidden;
+    }
+    .login-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+    }
+    .login-btn:disabled { background: #cbd5e0; cursor: not-allowed; }
+    .error-message, .success-message {
+      padding: 0.875rem; border-radius: 8px; margin-bottom: 1.5rem; display: none; font-size: 0.9rem;
+    }
+    .error-message { background: #fed7d7; color: #c53030; border-left: 4px solid #c53030; }
+    .success-message { background: #c6f6d5; color: #276749; border-left: 4px solid #276749; }
+    .redirect-info {
+      text-align: center; margin: 1.5rem 0; padding: 1.5rem;
+      background: #ebf8ff; border-radius: 8px; color: #2c5282; border-left: 4px solid #4299e1;
+      display: none;
+    }
+    .manual-redirect-btn {
+      background: #4299e1; color: white; border: none;
+      padding: 12px 24px; border-radius: 6px; cursor: pointer;
+      font-size: 1rem; font-weight: 600; margin: 10px 0;
+      transition: all 0.3s ease;
+    }
+    .manual-redirect-btn:hover { background: #3182ce; transform: translateY(-2px); }
+    .back-link { text-align: center; margin-top: 1.5rem; }
+    .back-link a { color: #667eea; text-decoration: none; font-weight: 500; }
+    .back-link a:hover { color: #764ba2; }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-header">
+      <h1>Admin Login</h1>
+      <p>Electronoid Admin Panel</p>
+    </div>
+
+    <div id="redirectMessage" class="redirect-info">
+      <p>✅ Login successful! Redirecting to admin panel...</p>
+      <p><small>If not redirected automatically, click below:</small></p>
+      <button onclick="redirectToAdmin()" class="manual-redirect-btn">🚀 Go to Admin Panel Now</button>
+      <p><small>Or <a href="/admin" id="manualRedirect">click here</a></small></p>
+    </div>
+
+    <div id="errorMessage" class="error-message"></div>
+    <div id="successMessage" class="success-message"></div>
+
+    <form id="adminLoginForm">
+      <div class="form-group">
+        <label for="email">Email Address:</label>
+        <input type="email" id="email" name="email" required placeholder="Enter your admin email">
+      </div>
+      <div class="form-group">
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required placeholder="Enter your password">
+      </div>
+      <button type="submit" class="login-btn" id="loginBtn">
+        <span id="loginText">Login to Admin Panel</span>
+      </button>
+    </form>
+
+    <div class="back-link">
+      <a href="index.html">← Back to Store</a>
+    </div>
+  </div>
+
+  <script>
+    // Config
+    const CONFIG = { backendUrl: 'http://localhost:5001', loginEndpoint: '/api/auth/login' };
+
+    const form = document.getElementById('adminLoginForm');
+    const errorMessage = document.getElementById('errorMessage');
+    const successMessage = document.getElementById('successMessage');
+    const redirectMessage = document.getElementById('redirectMessage');
+    const loginBtn = document.getElementById('loginBtn');
+    const loginText = document.getElementById('loginText');
+
+    function showError(msg){ errorMessage.textContent = msg; errorMessage.style.display='block'; successMessage.style.display='none'; }
+    function showSuccess(msg){ successMessage.textContent = msg; successMessage.style.display='block'; errorMessage.style.display='none'; }
+    function setLoading(loading){
+      if(loading){ loginBtn.disabled=true; loginText.textContent='Authenticating...'; }
+      else { loginBtn.disabled=false; loginText.textContent='Login to Admin Panel'; }
+    }
+    function showRedirect(){ form.style.display='none'; redirectMessage.style.display='block'; }
+    function redirectToAdmin(){ window.location.href='/admin'; }
+
+    form.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      setLoading(true);
+      try {
+        const email=document.getElementById('email').value;
+        const password=document.getElementById('password').value;
+        const res=await fetch(CONFIG.backendUrl+CONFIG.loginEndpoint,{
+          method:'POST', headers:{'Content-Type':'application/json'}, credentials:'include',
+          body:JSON.stringify({email,password})
+        });
+        const data=await res.json();
+        if(res.ok && data.status==='ok'){
+          showSuccess('Login successful! Redirecting...');
+          showRedirect();
+          setTimeout(redirectToAdmin,1500);
+        } else { showError(data.error||'Login failed'); }
+      } catch(err){ showError('Login failed: '+err.message); }
+      finally { setLoading(false); }
+    });
+  </script>
+</body>
+</html>

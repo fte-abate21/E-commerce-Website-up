@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Electronics</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="products.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <h1>Electronics</h1>
+                    </a>
+                </div>
+                
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html" class="active">Products</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="deals.html">Deals</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                         <li><a href="cart.html">Cart</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <div class="action-icons">
+                        <a href="login.html" aria-label="User Profile"><i class="fas fa-user"></i></a>
+                        <a href="wishlist.html" class="wishlist-icon" aria-label="Wishlist">
+                            <i class="fas fa-heart"></i>
+                            <span class="wishlist-count">0</span>
+                        </a>
+                        <a href="cart.html" class="cart-icon" aria-label="Shopping Cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="search-bar">
+                    <input type="text" placeholder="Search products..." id="search-input">
+                    <button aria-label="Search" id="search-btn"><i class="fas fa-search"></i></button>
+                </div>
+                
+                <button class="mobile-menu-toggle" aria-label="Toggle mobile menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <div class="page-header-content">
+                <h1 class="page-title">All Products</h1>
+                <div class="breadcrumb">
+                    <a href="index.html" aria-label="Home">Home</a>
+                    <span>/</span>
+                    <span>Products</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="container">
+            <div class="products-container">
+                <!-- Filters Sidebar -->
+                <aside class="filters-sidebar">
+                    <div class="filter-widget" data-filter-type="category">
+                        <div class="filter-title">
+                            <h3>Categories</h3>
+                            <button class="reset-filter" data-filter-type="category" aria-label="Reset Category Filter">Reset</button>
+                        </div>
+                        <div class="filter-options">
+                            <div class="filter-option">
+                                <input type="checkbox" id="category-smartphones" data-category="smartphones">
+                                <label for="category-smartphones">Smartphones</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="category-laptops" data-category="laptops">
+                                <label for="category-laptops">Laptops & Computers</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="category-smartwatch" data-category="smartwatch">
+                                <label for="category-smartwatch">Smart Watch</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="category-headphones" data-category="headphones">
+                                <label for="category-headphones">Headphones</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="category-tablets" data-category="tablets">
+                                <label for="category-tablets">Tablets</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="category-camera" data-category="camera">
+                                <label for="category-camera">Camera</label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="checkbox" id="category-gaming" data-category="gaming">
+                                <label for="category-gaming">Gaming</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-widget" data-filter-type="price">
+                        <div class="filter-title">
+                            <h3>Price Range</h3>
+                            <button class="reset-filter" data-filter-type="price" aria-label="Reset Price Filter">Reset</button>
+                        </div>
+                        <div class="price-range">
+                            <div class="price-inputs">
+                                <input type="number" id="min-price" placeholder="Min" value="0" aria-label="Minimum price">
+                                <input type="number" id="max-price" placeholder="Max" value="2000" aria-label="Maximum price">
+                            </div>
+                            <button class="btn btn-primary btn-sm apply-price-filter" aria-label="Apply Price Filter">Apply Price</button>
+                        </div>
+                    </div>
+
+                    <!-- FIXED Brands Section - Now with working links AND filter checkboxes -->
+                    <div class="filter-widget" data-filter-type="brand">
+                        <div class="filter-title">
+                            <h3>Brands</h3>
+                            <button class="reset-filter" data-filter-type="brand" aria-label="Reset Brand Filter">Reset</button>
+                        </div>
+                        <div class="filter-options">
+                            <!-- Original Brand Checkboxes for Filtering -->
+                            <div class="brand-checkboxes">
+                                <h4>Filter by Brand</h4>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="brand-apple" data-brand="apple">
+                                    <label for="brand-apple">Apple</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="brand-samsung" data-brand="samsung">
+                                    <label for="brand-samsung">Samsung</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="brand-sony" data-brand="sony">
+                                    <label for="brand-sony">Sony</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="brand-lg" data-brand="lg">
+                                    <label for="brand-lg">LG</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="brand-google" data-brand="google">
+                                    <label for="brand-google">Google</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="brand-microsoft" data-brand="microsoft">
+                                    <label for="brand-microsoft">Microsoft</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="brand-dell" data-brand="dell">
+                                    <label for="brand-dell">Dell</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="brand-bose" data-brand="bose">
+                                    <label for="brand-bose">Bose</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="brand-fitbit" data-brand="fitbit">
+                                    <label for="brand-fitbit">Fitbit</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="brand-canon" data-brand="canon">
+                                    <label for="brand-canon">Canon</label>
+                                </div>
+                                <div class="filter-option">
+                                    <input type="checkbox" id="brand-nintendo" data-brand="nintendo">
+                                    <label for="brand-nintendo">Nintendo</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-widget" data-filter-type="rating">
+                        <div class="filter-title">
+                            <h3>Customer Rating</h3>
+                            <button class="reset-filter" data-filter-type="rating" aria-label="Reset Rating Filter">Reset</button>
+                        </div>
+                        <div class="filter-options">
+                            <div class="filter-option">
+                                <input type="radio" id="rating-5" name="customer-rating" data-rating="5">
+                                <label for="rating-5" aria-label="5 stars and up">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    & Up
+                                </label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="radio" id="rating-4" name="customer-rating" data-rating="4">
+                                <label for="rating-4" aria-label="4 stars and up">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    & Up
+                                </label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="radio" id="rating-3" name="customer-rating" data-rating="3">
+                                <label for="rating-3" aria-label="3 stars and up">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    <i class="far fa-star"></i>
+                                    & Up
+                                </label>
+                            </div>
+                            <div class="filter-option">
+                                <input type="radio" id="rating-all" name="customer-rating" data-rating="0" checked>
+                                <label for="rating-all" aria-label="All ratings">All Ratings</label>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Products Content -->
+                <div class="products-content">
+                    <div class="products-topbar">
+                        <p class="products-found"><span id="product-count-display">0</span> products found</p>
+                        <div class="sort-options">
+                            <label for="sort">Sort by:</label>
+                            <select id="sort" aria-label="Sort products by">
+                                <option value="popularity">Popularity</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="rating">Customer Rating</option>
+                                <option value="newest">Newest First</option>
+                            </select>
+                        </div>
+                        <div class="view-options">
+                            <button class="grid-view active" data-view="grid" aria-label="Grid view"><i class="fas fa-th"></i></button>
+                            <button class="list-view" data-view="list" aria-label="List view"><i class="fas fa-list"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Products Grid - Will be populated by JavaScript -->
+                    <div class="products-grid" id="products-container">
+                        <!-- Products will be dynamically loaded here -->
+                        <div class="loading-spinner">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>Loading products...</p>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination" id="pagination-container">
+                        <!-- Pagination will be dynamically generated -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Electronoid</h3>
+                    <p>Your one-stop shop for cutting-edge electronics. We deliver quality, innovation, and style right to your doorstep.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/electronoid" target="_blank" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.twitter.com/electronoid" target="_blank" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://www.instagram.com/electronoid" target="_blank" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.youtube.com/electronoid" target="_blank" aria-label="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="deals.html">Deals</a></li>
+                        <li><a href="#">Best Sellers</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-map-marker-alt"></i> Bole27 adiss abeba</a></li>
+                        <li><a href="#"><i class="fas fa-phone-alt"></i>  (+251)9874142 45</a></li>
+                        <li><a href="#"><i class="fas fa-envelope"></i>ftalewabate@23electronoid.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Electronics. All Rights Reserved.</p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fab fa-cc-stripe"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification Container (for JS notifications) -->
+    <div class="notification" id="notification-message"></div> 
+    
+    <!-- Compare Modal -->
+    <div id="compare-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Compare Products</h3>
+            <div class="compare-items"></div>
+        </div>
+    </div>
+    
+    <!-- Quick View Modal -->
+    <div id="quickViewModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <img id="quickViewImage" src="" alt="" style="max-width: 100%; margin-bottom: 10px;">
+            <h3 id="quickViewName"></h3>
+            <p id="quickViewPrice"></p>
+            <p id="quickViewBrand"></p>
+            <p id="quickViewCategory"></p>
+        </div>
+    </div>
+    
+    <!-- Order Login/Signup Popup -->
+    <div id="orderModal" class="modal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); align-items:center; justify-content:center;">
+        <div style="background:#fff; padding:20px; border-radius:10px; width:300px; box-shadow:0 0 20px rgba(0,0,0,0.2);">
+            <h3 style="margin-top:0;">Confirm your order</h3>
+            <label>Email:</label>
+            <input type="email" id="orderEmail" style="width:100%; padding:8px; margin-bottom:10px;">
+            <label>Password:</label>
+            <input type="password" id="orderPassword" style="width:100%; padding:8px; margin-bottom:10px;">
+            <button id="confirmOrderBtn" style="width:100%; padding:10px; background:#1d4ed8; color:white; border:none; border-radius:6px;">Confirm</button>
+            <button id="cancelOrderBtn" style="width:100%; padding:8px; background:#ccc; margin-top:6px; border:none; border-radius:6px;">Cancel</button>
+            <p id="orderMessage" style="margin-top:10px; color:#e11d48; font-size:14px;"></p>
+        </div>
+    </div>
+
+    <!-- Link to the JavaScript file -->
+    <script src="products.js"></script>
+    
+</body>
+</html>

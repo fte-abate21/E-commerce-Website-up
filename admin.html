@@ -1,0 +1,2619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Electronics</title>
+    <style>
+        /* All existing CSS styles preserved */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        .admin-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .admin-nav {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 1px solid #4a6278;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-btn.active {
+            background: #3498db;
+            border-color: #3498db;
+        }
+
+        .nav-btn:hover {
+            background: #4a6278;
+            transform: translateY(-2px);
+        }
+
+        .logout-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        .admin-main {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .action-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"], input[type="email"], input[type="password"], input[type="number"], select, textarea {
+            width: 100%;
+            padding: 0.75rem;
+            margin: 0.5rem 0;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #f8fafc;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        tr:hover {
+            background: #f7fafc;
+        }
+
+        .action-btn {
+            padding: 0.5rem 1rem;
+            margin: 0 0.25rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .edit-btn {
+            background: #f39c12;
+            color: white;
+        }
+
+        .edit-btn:hover {
+            background: #e67e22;
+            transform: translateY(-1px);
+        }
+
+        .delete-btn {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .delete-btn:hover {
+            background: #c0392b;
+            transform: translateY(-1px);
+        }
+
+        .view-btn {
+            background: #3498db;
+            color: white;
+        }
+
+        .view-btn:hover {
+            background: #2980b9;
+            transform: translateY(-1px);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 800;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 800px;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .close {
+            position: absolute;
+            right: 1.5rem;
+            top: 1.5rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #718096;
+            transition: color 0.3s ease;
+        }
+
+        .close:hover {
+            color: #2d3748;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .error {
+            background: #fed7d7;
+            color: #c53030;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-left: 4px solid #e53e3e;
+            font-size: 1rem;
+        }
+
+        .success {
+            background: #c6f6d5;
+            color: #276749;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-left: 4px solid #38a169;
+            font-size: 1rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            border-left: 4px solid #3498db;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        .stat-label {
+            color: #718096;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .auth-check {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 60vh;
+            flex-direction: column;
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        .debug-info {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .demo-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .search-box {
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 1rem;
+            min-width: 300px;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        h3 {
+            color: #34495e;
+            margin: 1.5rem 0 1rem 0;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .form-actions button {
+            flex: 1;
+        }
+
+        .btn-cancel {
+            background: #718096;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cancel:hover {
+            background: #4a5568;
+            transform: translateY(-2px);
+        }
+
+        /* Enhanced Order Styles */
+        .order-details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 1.5rem 0;
+        }
+
+        .order-section {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+
+        .order-section h4 {
+            margin-bottom: 1rem;
+            color: #2c3e50;
+            font-size: 1.2rem;
+        }
+
+        .order-items {
+            margin: 1rem 0;
+        }
+
+        .order-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            background: white;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .order-item img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-right: 1rem;
+        }
+
+        .order-item-info {
+            flex: 1;
+        }
+
+        .order-item-name {
+            font-weight: 600;
+            color: #2d3748;
+        }
+
+        .order-item-details {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+
+        .payment-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        .payment-card {
+            background: #e8f4fd;
+            color: #2c5282;
+        }
+
+        .payment-cash {
+            background: #f0fff4;
+            color: #276749;
+        }
+
+        .receipt-info {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .address-info {
+            background: #fff5f5;
+            padding: 1rem;
+            border-radius: 6px;
+            border-left: 4px solid #e53e3e;
+        }
+
+        /* Deal-specific styles */
+        .deal-badge {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        .deal-price {
+            color: #e74c3c;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .discount-tag {
+            background: #2ecc71;
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        .deal-card {
+            background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 100%);
+            border-left: 4px solid #e53e3e;
+        }
+
+        .btn-deal {
+            background: linear-gradient(135deg, #e53e3e 0%, #c53030 100%);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-deal:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(229, 62, 62, 0.3);
+        }
+
+        /* Status badges */
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-completed {
+            background: #c6f6d5;
+            color: #276749;
+        }
+
+        .status-pending {
+            background: #fefcbf;
+            color: #744210;
+        }
+
+        .status-created {
+            background: #bee3f8;
+            color: #2c5282;
+        }
+
+        .status-cancelled {
+            background: #fed7d7;
+            color: #c53030;
+        }
+
+        /* Order summary */
+        .order-summary {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .summary-total {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #2d3748;
+            border-bottom: none;
+        }
+
+        /* Products Container */
+        #products-container {
+            margin: 20px auto;
+            max-width: 800px;
+        }
+
+        /* Each Product Card */
+        .product-card {
+            background: #f9f9f9;
+            padding: 16px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .product-card h3 {
+            margin-top: 0;
+            color: #333;
+            font-size: 18px;
+        }
+
+        .product-card p {
+            margin: 6px 0;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .product-card button {
+            background: #28a745;
+            color: white;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            margin-top: 8px;
+            transition: background 0.2s;
+        }
+
+        .product-card button:hover {
+            background: #218838;
+        }
+    </style>
+</head>
+<body>
+    <div id="demoBanner" class="demo-banner" style="display: none;">
+        🚀 DEMO MODE - Using sample data. Backend authentication is not available.
+    </div>
+
+    <div id="authCheck" class="auth-check">
+        <h2>🔒 Checking Admin Access...</h2>
+        <div class="loading">Please wait while we verify your permissions</div>
+        <div id="authDebug" class="debug-info" style="display: none;"></div>
+    </div>
+
+    <div id="adminPanel" style="display: none;">
+        <div class="admin-container">
+            <header class="admin-header">
+                <h1>🚀 Admin Panel - Electronics</h1>
+                <div class="admin-nav">
+                    <button class="nav-btn active" data-tab="dashboard">📊 Dashboard</button>
+                    <button class="nav-btn" data-tab="users">👥 Users</button>
+                    <button class="nav-btn" data-tab="products">📦 Products</button>
+                    <button class="nav-btn" data-tab="categories">📁 Categories</button>
+                    <button class="nav-btn" data-tab="orders">🛒 Orders</button>
+                    <button class="nav-btn" data-tab="deals">🔥 Deals</button>
+                    <button class="nav-btn" data-tab="messages">📧 Messages</button>
+                    <button class="nav-btn" data-tab="newsletter">📰 Newsletter</button>
+                    <button class="logout-btn" id="logoutBtn">🚪 Logout</button>
+                </div>
+            </header>
+
+            <main class="admin-main">
+                <!-- Dashboard -->
+                <div id="dashboard" class="tab-content active">
+                    <div class="welcome-message" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2rem; border-radius: 12px; margin: 2rem 0; text-align: center;">
+                        <h2>Welcome to Admin Panel! 👋</h2>
+                        <p>Manage your store efficiently with our comprehensive admin tools</p>
+                    </div>
+                    
+                    <h2>📊 Dashboard Overview</h2>
+                    <div id="dashboardContent">
+                        <div class="loading">Loading dashboard statistics...</div>
+                    </div>
+                </div>
+
+                <!-- Users Management -->
+                <div id="users" class="tab-content">
+                    <h2>👥 User Management</h2>
+                    <div class="action-bar">
+                        <button id="addUserBtn" class="btn-primary">➕ Add User</button>
+                        <input type="text" id="userSearch" class="search-box" placeholder="🔍 Search users...">
+                    </div>
+                    <div id="usersTable" class="table-container">
+                        <div class="loading">Loading users...</div>
+                    </div>
+                </div>
+
+                <!-- Products Management -->
+                <div id="products" class="tab-content">
+                    <h2>📦 Product Management</h2>
+                    <div class="action-bar">
+                        <button id="addProductBtn" class="btn-primary">➕ Add Product</button>
+                        <input type="text" id="productSearch" class="search-box" placeholder="🔍 Search products...">
+                    </div>
+                    <div id="productsTable" class="table-container">
+                        <div class="loading">Loading products...</div>
+                    </div>
+                </div>
+
+                <!-- Categories Management -->
+                <div id="categories" class="tab-content">
+                    <h2>📁 Category Management</h2>
+                    <div class="action-bar">
+                        <button id="addCategoryBtn" class="btn-primary">➕ Add Category</button>
+                    </div>
+                    <div id="categoriesTable" class="table-container">
+                        <div class="loading">Loading categories...</div>
+                    </div>
+                </div>
+
+                <!-- Enhanced Orders Management -->
+                <div id="orders" class="tab-content">
+                    <h2>🛒 Order Management</h2>
+                    <div class="action-bar">
+                        <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                            <select id="orderFilter" class="search-box">
+                                <option value="all">All Orders</option>
+                                <option value="created">Created</option>
+                                <option value="pending">Pending</option>
+                                <option value="completed">Completed</option>
+                                <option value="cancelled">Cancelled</option>
+                            </select>
+                            <select id="paymentFilter" class="search-box">
+                                <option value="all">All Payments</option>
+                                <option value="chapa">Chapa</option>
+                            </select>
+                            <input type="text" id="orderSearch" class="search-box" placeholder="🔍 Search by email, receipt...">
+                            <button class="btn-secondary" onclick="exportOrders()">📤 Export Orders</button>
+                        </div>
+                    </div>
+                    <div id="ordersTable" class="table-container">
+                        <div class="loading">Loading orders...</div>
+                    </div>
+                </div>
+
+                <!-- Deals Management -->
+                <div id="deals" class="tab-content">
+                    <h2>🔥 Deal Management</h2>
+                    <div class="action-bar">
+                        <button id="addDealBtn" class="btn-deal">➕ Create Deal</button>
+                        <div style="display: flex; gap: 1rem;">
+                            <select id="dealFilter" class="search-box">
+                                <option value="all">All Deals</option>
+                                <option value="active">Active Deals</option>
+                                <option value="inactive">Inactive Deals</option>
+                            </select>
+                            <input type="text" id="dealSearch" class="search-box" placeholder="🔍 Search deals...">
+                        </div>
+                    </div>
+                    <div id="dealsTable" class="table-container">
+                        <div class="loading">Loading deals...</div>
+                    </div>
+                </div>
+
+                <!-- Contact Messages -->
+                <div id="messages" class="tab-content">
+                    <h2>📧 Contact Messages</h2>
+                    <div id="messagesTable" class="table-container">
+                        <div class="loading">Loading messages...</div>
+                    </div>
+                </div>
+
+                <!-- Newsletter Subscriptions -->
+                <div id="newsletter" class="tab-content">
+                    <h2>📰 Newsletter Subscriptions</h2>
+                    <div id="newsletterTable" class="table-container">
+                        <div class="loading">Loading subscriptions...</div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- User Modal -->
+        <div id="userModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3 id="modalTitle">👤 Add User</h3>
+                <form id="userForm">
+                    <input type="hidden" id="userId">
+                    <div class="form-group">
+                        <input type="email" id="userEmail" placeholder="📧 Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="userPassword" placeholder="🔒 Password" required>
+                    </div>
+                    <div class="form-group">
+                        <label style="display: flex; align-items: center; gap: 0.5rem; padding: 1rem; background: #f8f9fa; border-radius: 6px;">
+                            <input type="checkbox" id="userIsAdmin">
+                            <span style="font-weight: 600;">Administrator User</span>
+                        </label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-cancel" onclick="closeModal('userModal')">Cancel</button>
+                        <button type="submit" class="btn-primary">💾 Save User</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Product Modal -->
+        <div id="productModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3 id="productModalTitle">📦 Add Product</h3>
+                <form id="productForm">
+                    <input type="hidden" id="productId">
+                    <div class="form-group">
+                        <input type="text" id="productName" placeholder="📝 Product Name" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="productDescription" placeholder="📄 Description" required rows="4"></textarea>
+                    </div>
+                    <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div>
+                            <input type="number" id="productPrice" placeholder="💰 Price" step="0.01" required>
+                        </div>
+                        <div>
+                            <input type="number" id="productStock" placeholder="📊 Stock Quantity" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <select id="productCategory" required>
+                            <option value="">📂 Select Category</option>
+                            <!-- Categories will be loaded dynamically -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="productImage" placeholder="🖼️ Image URL">
+                    </div>
+                    <div class="form-group">
+                        <label style="display: flex; align-items: center; gap: 0.5rem; padding: 1rem; background: #f8f9fa; border-radius: 6px;">
+                            <input type="checkbox" id="productIsOnDeal">
+                            <span style="font-weight: 600;">🎯 On Special Deal</span>
+                        </label>
+                    </div>
+                    <div class="form-group" id="discountGroup" style="display: none;">
+                        <input type="number" id="productDiscount" placeholder="🎁 Discount Percentage (e.g., 15)" min="0" max="100" step="1">
+                    </div>
+                    <div class="form-group">
+                        <input type="number" id="productRating" placeholder="⭐ Rating (0-5)" step="0.1" min="0" max="5">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-cancel" onclick="closeModal('productModal')">Cancel</button>
+                        <button type="submit" class="btn-primary">💾 Save Product</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Category Modal -->
+        <div id="categoryModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3 id="categoryModalTitle">📁 Add Category</h3>
+                <form id="categoryForm">
+                    <input type="hidden" id="categoryId">
+                    <div class="form-group">
+                        <input type="text" id="categoryName" placeholder="📝 Category Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="categorySlug" placeholder="🔗 Slug (e.g., smartphones)" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-cancel" onclick="closeModal('categoryModal')">Cancel</button>
+                        <button type="submit" class="btn-primary">💾 Save Category</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Deal Modal -->
+        <div id="dealModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3 id="dealModalTitle">🔥 Create Deal</h3>
+                <form id="dealForm">
+                    <input type="hidden" id="dealProductId">
+                    <div class="form-group">
+                        <select id="dealProductSelect" required>
+                            <option value="">📦 Select Product</option>
+                            <!-- Products will be loaded dynamically -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <input type="number" id="dealDiscount" placeholder="🎁 Discount Percentage (e.g., 15)" min="1" max="99" step="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Deal Price Preview</label>
+                        <div id="dealPricePreview" style="padding: 1rem; background: #f8f9fa; border-radius: 6px; font-weight: bold; color: #e74c3c;">
+                            Select a product to see deal price
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label style="display: flex; align-items: center; gap: 0.5rem; padding: 1rem; background: #f8f9fa; border-radius: 6px;">
+                            <input type="checkbox" id="dealIsActive" checked>
+                            <span style="font-weight: 600;">Activate Deal Immediately</span>
+                        </label>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-cancel" onclick="closeModal('dealModal')">Cancel</button>
+                        <button type="submit" class="btn-deal">💾 Save Deal</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Order Details Modal -->
+        <div id="orderDetailsModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3 id="orderDetailsTitle">📋 Order Details</h3>
+                <div id="orderDetailsContent">
+                    <div class="loading">Loading order details...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Receipt Modal -->
+        <div id="receiptModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h3>🧾 Order Receipt</h3>
+                <div id="receiptContent">
+                    <div class="loading">Loading receipt...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configuration
+        const CONFIG = {
+            backendUrl: 'http://localhost:5001',
+            timeout: 10000
+        };
+
+        let currentUser = null;
+        let categories = [];
+        let allUsers = [];
+        let allProducts = [];
+        let allOrders = [];
+        let allMessages = [];
+        let allSubscriptions = [];
+        let allDeals = [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Admin panel loaded, initializing...');
+            initializeAdminPanel();
+        });
+
+        async function initializeAdminPanel() {
+            try {
+                console.log('Starting admin panel initialization...');
+                
+                // First check if backend is reachable
+                try {
+                    const healthResponse = await fetch(CONFIG.backendUrl + '/api/health');
+                    if (!healthResponse.ok) {
+                        throw new Error('Backend not responding');
+                    }
+                    console.log('✅ Backend is reachable');
+                } catch (error) {
+                    console.error('Backend connection failed:', error);
+                    showError(`Backend connection failed: ${error.message}. Make sure the server is running on port 5001.`);
+                    return;
+                }
+
+                // Try to check authentication using the correct endpoint
+                try {
+                    const meResponse = await fetch(CONFIG.backendUrl + '/api/auth/me', {
+                        credentials: 'include',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        }
+                    });
+                    
+                    console.log('Auth check response:', meResponse.status);
+                    
+                    if (meResponse.ok) {
+                        const userData = await meResponse.json();
+                        console.log('User is authenticated:', userData);
+                        
+                        if (!userData.is_admin) {
+                            throw new Error('Admin privileges required');
+                        }
+                        
+                        currentUser = userData;
+                        console.log('✅ Admin user confirmed');
+                        showAdminPanel();
+                        setupEventListeners();
+                        loadCategories();
+                        loadDashboardStats();
+                        loadUsers();
+                        loadProductsAdmin();
+                        loadOrders();
+                        loadMessages();
+                        loadNewsletterSubscriptions();
+                    } else {
+                        // Try admin check endpoint as fallback
+                        const adminCheckResponse = await fetch(CONFIG.backendUrl + '/api/admin/check', {
+                            credentials: 'include'
+                        });
+                        
+                        if (adminCheckResponse.ok) {
+                            const adminData = await adminCheckResponse.json();
+                            currentUser = adminData.user;
+                            console.log('✅ Admin access confirmed via admin check');
+                            showAdminPanel();
+                            setupEventListeners();
+                            loadCategories();
+                            loadDashboardStats();
+                            loadUsers();
+                            loadProductsAdmin();
+                            loadOrders();
+                            loadMessages();
+                            loadNewsletterSubscriptions();
+                        } else {
+                            throw new Error('Not authenticated. Please login first.');
+                        }
+                    }
+                } catch (authError) {
+                    console.log('Authentication failed:', authError.message);
+                    showError(authError.message);
+                    
+                    const debugInfo = document.getElementById('authDebug');
+                    debugInfo.style.display = 'block';
+                    debugInfo.innerHTML = `
+                        <strong>Debug Information:</strong><br>
+                        Error: ${authError.message}<br>
+                        Backend: ${CONFIG.backendUrl}<br>
+                        <div style="margin-top: 1rem;">
+                            <button onclick="window.location.href='/admin-login.html'" class="btn-primary">
+                                🔑 Go to Login Page
+                            </button>
+                            <button onclick="initializeAdminPanel()" class="btn-secondary" style="margin-left: 0.5rem;">
+                                🔄 Retry
+                            </button>
+                        </div>
+                    `;
+                }
+                
+            } catch (error) {
+                console.error('Error during admin panel initialization:', error);
+                showError(`Failed to initialize admin panel: ${error.message}`);
+            }
+        }
+
+        function showAdminPanel() {
+            document.getElementById('authCheck').style.display = 'none';
+            document.getElementById('adminPanel').style.display = 'block';
+            console.log('Admin panel displayed successfully');
+        }
+
+        function showError(message) {
+            const authCheck = document.getElementById('authCheck');
+            authCheck.innerHTML = `
+                <div class="error">
+                    <h3>❌ Authentication Error</h3>
+                    <p>${message}</p>
+                    <div style="margin-top: 1rem;">
+                        <button onclick="window.location.href='/admin-login.html'" class="btn-primary">
+                            🔑 Go to Login Page
+                        </button>
+                        <button onclick="initializeAdminPanel()" class="btn-secondary" style="margin-left: 0.5rem;">
+                            🔄 Retry
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function setupEventListeners() {
+            // Tab navigation
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const tab = this.dataset.tab;
+                    switchTab(tab);
+                });
+            });
+
+            // Modal close buttons
+            document.querySelectorAll('.close').forEach(closeBtn => {
+                closeBtn.addEventListener('click', function() {
+                    this.closest('.modal').style.display = 'none';
+                });
+            });
+
+            // Close modal when clicking outside
+            window.addEventListener('click', function(e) {
+                if (e.target.classList.contains('modal')) {
+                    e.target.style.display = 'none';
+                }
+            });
+
+            // Logout
+            document.getElementById('logoutBtn').addEventListener('click', logout);
+
+            // User management
+            document.getElementById('addUserBtn').addEventListener('click', () => openUserModal());
+            document.getElementById('userForm').addEventListener('submit', handleUserSubmit);
+
+            // Product management
+            document.getElementById('addProductBtn').addEventListener('click', () => openProductModal());
+            document.getElementById('productForm').addEventListener('submit', handleProductSubmit);
+
+            // Category management
+            document.getElementById('addCategoryBtn').addEventListener('click', () => openCategoryModal());
+            document.getElementById('categoryForm').addEventListener('submit', handleCategorySubmit);
+
+            // Deal management
+            document.getElementById('addDealBtn').addEventListener('click', () => openDealModal());
+            document.getElementById('dealForm').addEventListener('submit', handleDealSubmit);
+            document.getElementById('dealProductSelect').addEventListener('change', updateDealPricePreview);
+            document.getElementById('dealDiscount').addEventListener('input', updateDealPricePreview);
+
+            // Search functionality
+            document.getElementById('userSearch').addEventListener('input', searchUsers);
+            document.getElementById('productSearch').addEventListener('input', searchProducts);
+            document.getElementById('orderFilter').addEventListener('change', filterOrders);
+            document.getElementById('paymentFilter').addEventListener('change', filterOrders);
+            document.getElementById('orderSearch').addEventListener('input', searchOrders);
+            document.getElementById('dealFilter').addEventListener('change', filterDeals);
+            document.getElementById('dealSearch').addEventListener('input', searchDeals);
+
+            // Deal toggle in product form
+            document.getElementById('productIsOnDeal').addEventListener('change', function() {
+                document.getElementById('discountGroup').style.display = this.checked ? 'block' : 'none';
+            });
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(tabName).classList.add('active');
+            
+            console.log(`Switched to tab: ${tabName}`);
+        }
+
+        // Modal Functions
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+        }
+
+        // Dashboard Functions
+        async function loadDashboardStats() {
+            try {
+                const response = await fetch(CONFIG.backendUrl + '/api/admin/stats', {
+                    credentials: 'include',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`Failed to fetch stats: ${response.status}`);
+                }
+                
+                const stats = await response.json();
+                
+                document.getElementById('dashboardContent').innerHTML = `
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">${stats.total_users || 0}</div>
+                            <div class="stat-label">Total Users</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">${stats.total_products || 0}</div>
+                            <div class="stat-label">Total Products</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">${stats.total_orders || 0}</div>
+                            <div class="stat-label">Total Orders</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">${stats.total_categories || 0}</div>
+                            <div class="stat-label">Total Categories</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">${stats.total_contact_messages || 0}</div>
+                            <div class="stat-label">Messages</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">${stats.active_deals || 0}</div>
+                            <div class="stat-label">Active Deals</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">$${(stats.total_revenue || 0).toFixed(2)}</div>
+                            <div class="stat-label">Total Revenue</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">${stats.payment_methods?.chapa || 0}</div>
+                            <div class="stat-label">Chapa Payments</div>
+                        </div>
+                    </div>
+                `;
+                
+            } catch (error) {
+                console.error('Error loading stats:', error);
+                document.getElementById('dashboardContent').innerHTML = `
+                    <div class="error">
+                        Error loading dashboard statistics: ${error.message}
+                        <button onclick="loadDashboardStats()" class="btn-primary" style="margin-top: 0.5rem;">
+                            🔄 Retry
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        // User Management Functions
+        async function loadUsers() {
+            try {
+                const response = await fetch(CONFIG.backendUrl + '/api/admin/users', {
+                    credentials: 'include',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`Failed to fetch users: ${response.status}`);
+                }
+                
+                allUsers = await response.json();
+                displayUsers(allUsers);
+                
+            } catch (error) {
+                console.error('Error loading users:', error);
+                document.getElementById('usersTable').innerHTML = `
+                    <div class="error">
+                        <h4>❌ Error loading users</h4>
+                        <p>${error.message}</p>
+                        <button onclick="loadUsers()" class="btn-primary" style="margin-top: 0.5rem;">
+                            🔄 Retry
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function displayUsers(users) {
+            const table = document.getElementById('usersTable');
+            
+            if (!users || users.length === 0) {
+                table.innerHTML = '<div class="success"><p>📝 No users found.</p></div>';
+                return;
+            }
+            
+            table.innerHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Email</th>
+                            <th>Admin</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${users.map(user => `
+                            <tr>
+                                <td>${user.id}</td>
+                                <td>${user.email}</td>
+                                <td>${user.is_admin ? '✅ Yes' : '❌ No'}</td>
+                                <td>
+                                    <button class="action-btn edit-btn" onclick="editUser(${user.id})">✏️ Edit</button>
+                                    ${user.id !== currentUser.id ? `<button class="action-btn delete-btn" onclick="deleteUser(${user.id})">🗑️ Delete</button>` : ''}
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        function searchUsers() {
+            const searchTerm = document.getElementById('userSearch').value.toLowerCase();
+            const filteredUsers = allUsers.filter(user => 
+                user.email.toLowerCase().includes(searchTerm)
+            );
+            displayUsers(filteredUsers);
+        }
+
+        function openUserModal(user = null) {
+            const modal = document.getElementById('userModal');
+            const form = document.getElementById('userForm');
+            const title = document.getElementById('modalTitle');
+            
+            if (user) {
+                title.textContent = '✏️ Edit User';
+                document.getElementById('userId').value = user.id;
+                document.getElementById('userEmail').value = user.email;
+                document.getElementById('userIsAdmin').checked = user.is_admin;
+                document.getElementById('userPassword').required = false;
+                document.getElementById('userPassword').placeholder = 'Leave blank to keep current password';
+            } else {
+                title.textContent = '👤 Add User';
+                form.reset();
+                document.getElementById('userPassword').required = true;
+                document.getElementById('userPassword').placeholder = '🔒 Password';
+            }
+            
+            modal.style.display = 'block';
+        }
+
+        async function editUser(userId) {
+            const user = allUsers.find(u => u.id == userId);
+            if (user) {
+                openUserModal(user);
+            }
+        }
+
+        async function handleUserSubmit(e) {
+            e.preventDefault();
+            console.log('User form submitted');
+            
+            const userData = {
+                email: document.getElementById('userEmail').value,
+                is_admin: document.getElementById('userIsAdmin').checked
+            };
+            
+            const password = document.getElementById('userPassword').value;
+            if (password) {
+                userData.password = password;
+            }
+            
+            const userId = document.getElementById('userId').value;
+            const url = userId ? `${CONFIG.backendUrl}/api/admin/users/${userId}` : `${CONFIG.backendUrl}/api/admin/users`;
+            const method = userId ? 'PATCH' : 'POST';
+            
+            try {
+                const response = await fetch(url, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify(userData)
+                });
+                
+                if (response.ok) {
+                    document.getElementById('userModal').style.display = 'none';
+                    await loadUsers();
+                    await loadDashboardStats();
+                    showNotification('✅ User saved successfully!', 'success');
+                } else {
+                    const error = await response.json();
+                    showNotification('❌ Error saving user: ' + (error.error || 'Unknown error'), 'error');
+                }
+            } catch (error) {
+                console.error('Error saving user:', error);
+                showNotification('❌ Error saving user. Check console for details.', 'error');
+            }
+        }
+
+        async function deleteUser(userId) {
+            if (confirm('🗑️ Are you sure you want to delete this user?')) {
+                try {
+                    const response = await fetch(`${CONFIG.backendUrl}/api/admin/users/${userId}`, {
+                        method: 'DELETE',
+                        credentials: 'include'
+                    });
+                    
+                    if (response.ok) {
+                        await loadUsers();
+                        await loadDashboardStats();
+                        showNotification('✅ User deleted successfully!', 'success');
+                    } else {
+                        const error = await response.json();
+                        showNotification('❌ Error deleting user: ' + error.error, 'error');
+                    }
+                } catch (error) {
+                    console.error('Error deleting user:', error);
+                    showNotification('❌ Error deleting user. Check console for details.', 'error');
+                }
+            }
+        }
+
+        // Product Management Functions
+        async function loadCategories() {
+            try {
+                const response = await fetch(CONFIG.backendUrl + '/api/categories');
+                if (response.ok) {
+                    categories = await response.json();
+                    console.log('Loaded categories:', categories);
+                }
+            } catch (error) {
+                console.error('Error loading categories:', error);
+            }
+        }
+
+        async function loadProductsAdmin() {
+            try {
+                const response = await fetch(CONFIG.backendUrl + '/api/admin/products', {
+                    credentials: 'include'
+                });
+                if (!response.ok) throw new Error('Failed to fetch products');
+                
+                allProducts = await response.json();
+                displayProducts(allProducts);
+                
+            } catch (error) {
+                console.error('Error loading products:', error);
+                document.getElementById('productsTable').innerHTML = `
+                    <div class="error">
+                        ❌ Error loading products: ${error.message}
+                        <button onclick="loadProductsAdmin()" class="btn-primary" style="margin-top: 0.5rem;">
+                            🔄 Retry
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function displayProducts(products) {
+            const table = document.getElementById('productsTable');
+            
+            if (!products || products.length === 0) {
+                table.innerHTML = '<div class="success"><p>📝 No products found.</p></div>';
+                return;
+            }
+            
+            table.innerHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Category</th>
+                            <th>On Deal</th>
+                            <th>Rating</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${products.map(product => {
+                            const dealPrice = product.is_on_deal ? product.price * (1 - (product.discount_percent / 100)) : null;
+                            return `
+                            <tr class="${product.is_on_deal ? 'deal-card' : ''}">
+                                <td>${product.id}</td>
+                                <td>
+                                    ${product.name}
+                                    ${product.is_on_deal ? '<span class="deal-badge">DEAL</span>' : ''}
+                                </td>
+                                <td>
+                                    ${product.is_on_deal ? 
+                                        `<span style="text-decoration: line-through; color: #999;">$${product.price}</span><br>
+                                         <span class="deal-price">$${dealPrice.toFixed(2)}</span>
+                                         <span class="discount-tag">-${product.discount_percent}%</span>` : 
+                                        `$${product.price}`}
+                                </td>
+                                <td>${product.stock_quantity}</td>
+                                <td>${product.category_name || 'N/A'}</td>
+                                <td>${product.is_on_deal ? '✅ Yes' : '❌ No'}</td>
+                                <td>${product.average_rating || 'N/A'}</td>
+                                <td>
+                                    <button class="action-btn edit-btn" onclick="editProduct(${product.id})">✏️ Edit</button>
+                                    <button class="action-btn delete-btn" onclick="deleteProduct(${product.id})">🗑️ Delete</button>
+                                </td>
+                            </tr>
+                        `}).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        function searchProducts() {
+            const searchTerm = document.getElementById('productSearch').value.toLowerCase();
+            const filteredProducts = allProducts.filter(product => 
+                product.name.toLowerCase().includes(searchTerm) ||
+                (product.category_name && product.category_name.toLowerCase().includes(searchTerm))
+            );
+            displayProducts(filteredProducts);
+        }
+
+        function openProductModal(product = null) {
+            const modal = document.getElementById('productModal');
+            const form = document.getElementById('productForm');
+            const title = document.getElementById('productModalTitle');
+            const categorySelect = document.getElementById('productCategory');
+            
+            // Populate categories
+            categorySelect.innerHTML = '<option value="">📂 Select Category</option>';
+            categories.forEach(cat => {
+                categorySelect.innerHTML += `<option value="${cat.id}">${cat.name}</option>`;
+            });
+            
+            if (product) {
+                title.textContent = '✏️ Edit Product';
+                document.getElementById('productId').value = product.id;
+                document.getElementById('productName').value = product.name;
+                document.getElementById('productDescription').value = product.description || '';
+                document.getElementById('productPrice').value = product.price;
+                document.getElementById('productStock').value = product.stock_quantity;
+                document.getElementById('productCategory').value = product.category_id || '';
+                document.getElementById('productImage').value = product.image_url || '';
+                document.getElementById('productIsOnDeal').checked = product.is_on_deal;
+                document.getElementById('productDiscount').value = product.discount_percent || '';
+                document.getElementById('productRating').value = product.average_rating || 0;
+                
+                // Show/hide discount field based on deal status
+                document.getElementById('discountGroup').style.display = product.is_on_deal ? 'block' : 'none';
+            } else {
+                title.textContent = '📦 Add Product';
+                form.reset();
+                document.getElementById('discountGroup').style.display = 'none';
+            }
+            
+            modal.style.display = 'block';
+        }
+
+        async function editProduct(productId) {
+            const product = allProducts.find(p => p.id == productId);
+            if (product) {
+                openProductModal(product);
+            }
+        }
+
+        async function handleProductSubmit(e) {
+            e.preventDefault();
+            console.log('Product form submitted');
+            
+            const productData = {
+                name: document.getElementById('productName').value,
+                description: document.getElementById('productDescription').value,
+                price: parseFloat(document.getElementById('productPrice').value),
+                stock_quantity: parseInt(document.getElementById('productStock').value),
+                category_id: parseInt(document.getElementById('productCategory').value) || null,
+                image_url: document.getElementById('productImage').value,
+                is_on_deal: document.getElementById('productIsOnDeal').checked,
+                average_rating: parseFloat(document.getElementById('productRating').value) || 0
+            };
+            
+            // Only include discount if deal is active
+            if (productData.is_on_deal) {
+                productData.discount_percent = parseFloat(document.getElementById('productDiscount').value) || 0;
+            } else {
+                productData.discount_percent = 0;
+            }
+            
+            const productId = document.getElementById('productId').value;
+            const url = productId ? `${CONFIG.backendUrl}/api/admin/products/${productId}` : `${CONFIG.backendUrl}/api/admin/products`;
+            const method = productId ? 'PATCH' : 'POST';
+            
+            try {
+                const response = await fetch(url, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify(productData)
+                });
+                
+                if (response.ok) {
+                    document.getElementById('productModal').style.display = 'none';
+                    await loadProductsAdmin();
+                    await loadDeals(); // Refresh deals tab
+                    await loadDashboardStats();
+                    showNotification('✅ Product saved successfully!', 'success');
+                } else {
+                    const error = await response.json();
+                    showNotification('❌ Error saving product: ' + (error.error || 'Unknown error'), 'error');
+                }
+            } catch (error) {
+                console.error('Error saving product:', error);
+                showNotification('❌ Error saving product. Check console for details.', 'error');
+            }
+        }
+
+        async function deleteProduct(productId) {
+            if (confirm('🗑️ Are you sure you want to delete this product?')) {
+                try {
+                    const response = await fetch(`${CONFIG.backendUrl}/api/admin/products/${productId}`, {
+                        method: 'DELETE',
+                        credentials: 'include'
+                    });
+                    
+                    if (response.ok) {
+                        await loadProductsAdmin();
+                        await loadDeals(); // Refresh deals tab
+                        await loadDashboardStats();
+                        showNotification('✅ Product deleted successfully!', 'success');
+                    } else {
+                        showNotification('❌ Error deleting product', 'error');
+                    }
+                } catch (error) {
+                    console.error('Error deleting product:', error);
+                    showNotification('❌ Error deleting product. Check console for details.', 'error');
+                }
+            }
+        }
+
+        // Category Management Functions
+        async function loadCategoriesAdmin() {
+            try {
+                const response = await fetch(CONFIG.backendUrl + '/api/admin/categories', {
+                    credentials: 'include'
+                });
+                
+                if (response.ok) {
+                    categories = await response.json();
+                    displayCategories(categories);
+                } else {
+                    throw new Error('Failed to load categories');
+                }
+            } catch (error) {
+                console.error('Error loading categories:', error);
+                document.getElementById('categoriesTable').innerHTML = `
+                    <div class="error">
+                        ❌ Error loading categories: ${error.message}
+                        <button onclick="loadCategoriesAdmin()" class="btn-primary" style="margin-top: 0.5rem;">
+                            🔄 Retry
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function displayCategories(categories) {
+            const table = document.getElementById('categoriesTable');
+            
+            if (!categories || categories.length === 0) {
+                table.innerHTML = '<div class="success"><p>📝 No categories found.</p></div>';
+                return;
+            }
+            
+            table.innerHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Slug</th>
+                            <th>Product Count</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${categories.map(cat => `
+                            <tr>
+                                <td>${cat.id}</td>
+                                <td>${cat.name}</td>
+                                <td>${cat.slug}</td>
+                                <td>${cat.product_count || 0}</td>
+                                <td>
+                                    <button class="action-btn edit-btn" onclick="editCategory(${cat.id})">✏️ Edit</button>
+                                    <button class="action-btn delete-btn" onclick="deleteCategory(${cat.id})">🗑️ Delete</button>
+                                </td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        function openCategoryModal(category = null) {
+            const modal = document.getElementById('categoryModal');
+            const form = document.getElementById('categoryForm');
+            const title = document.getElementById('categoryModalTitle');
+            
+            if (category) {
+                title.textContent = '✏️ Edit Category';
+                document.getElementById('categoryId').value = category.id;
+                document.getElementById('categoryName').value = category.name;
+                document.getElementById('categorySlug').value = category.slug;
+            } else {
+                title.textContent = '📁 Add Category';
+                form.reset();
+            }
+            
+            modal.style.display = 'block';
+        }
+
+        async function editCategory(categoryId) {
+            const category = categories.find(c => c.id == categoryId);
+            if (category) {
+                openCategoryModal(category);
+            }
+        }
+
+        async function handleCategorySubmit(e) {
+            e.preventDefault();
+            console.log('Category form submitted');
+            
+            const categoryData = {
+                name: document.getElementById('categoryName').value,
+                slug: document.getElementById('categorySlug').value
+            };
+            
+            const categoryId = document.getElementById('categoryId').value;
+            const url = categoryId ? `${CONFIG.backendUrl}/api/admin/categories/${categoryId}` : `${CONFIG.backendUrl}/api/admin/categories`;
+            const method = categoryId ? 'PATCH' : 'POST';
+            
+            try {
+                const response = await fetch(url, {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify(categoryData)
+                });
+                
+                if (response.ok) {
+                    document.getElementById('categoryModal').style.display = 'none';
+                    await loadCategoriesAdmin();
+                    await loadDashboardStats();
+                    showNotification('✅ Category saved successfully!', 'success');
+                } else {
+                    const error = await response.json();
+                    showNotification('❌ Error saving category: ' + (error.error || 'Unknown error'), 'error');
+                }
+            } catch (error) {
+                console.error('Error saving category:', error);
+                showNotification('❌ Error saving category. Check console for details.', 'error');
+            }
+        }
+
+        async function deleteCategory(categoryId) {
+            if (confirm('🗑️ Are you sure you want to delete this category?')) {
+                try {
+                    const response = await fetch(`${CONFIG.backendUrl}/api/admin/categories/${categoryId}`, {
+                        method: 'DELETE',
+                        credentials: 'include'
+                    });
+                    
+                    if (response.ok) {
+                        await loadCategoriesAdmin();
+                        await loadDashboardStats();
+                        showNotification('✅ Category deleted successfully!', 'success');
+                    } else {
+                        const error = await response.json();
+                        showNotification('❌ Error deleting category: ' + error.error, 'error');
+                    }
+                } catch (error) {
+                    console.error('Error deleting category:', error);
+                    showNotification('❌ Error deleting category. Check console for details.', 'error');
+                }
+            }
+        }
+
+        // Enhanced Order Management Functions
+        async function loadOrders() {
+            try {
+                const response = await fetch(CONFIG.backendUrl + '/api/admin/orders', {
+                    credentials: 'include',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    allOrders = await response.json();
+                    console.log('Loaded orders:', allOrders);
+                } else {
+                    allOrders = [];
+                }
+                
+                displayOrders(allOrders);
+                
+            } catch (error) {
+                console.error('Error loading orders:', error);
+                document.getElementById('ordersTable').innerHTML = `
+                    <div class="error">
+                        ❌ Error loading orders: ${error.message}
+                        <p>Order management will be available when orders are placed.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function displayOrders(orders) {
+            const table = document.getElementById('ordersTable');
+            
+            if (!Array.isArray(orders) || orders.length === 0) {
+                table.innerHTML = `
+                    <div class="success">
+                        <p>📝 No orders found yet.</p>
+                        <p>Orders will appear here when customers make purchases.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            table.innerHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Email</th>
+                            <th>Total</th>
+                            <th>Payment Method</th>
+                            <th>Receipt</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${orders.map(order => {
+                            const statusClass = `status-${order.status}`;
+                            const paymentClass = order.payment_method === 'chapa' ? 'payment-card' : 'payment-cash';
+                            const paymentText = order.payment_method === 'chapa' ? '💳 Chapa' : '—';
+                            
+                            return `
+                            <tr>
+                                <td><strong>#${order.id}</strong></td>
+                                <td>
+                                    ${order.shipping_first_name ? `${order.shipping_first_name} ${order.shipping_last_name}` : 'N/A'}
+                                </td>
+                                <td>${order.user_email || 'N/A'}</td>
+                                <td>$${(order.total_amount || 0).toFixed(2)}</td>
+                                <td>
+                                    <span class="payment-badge ${paymentClass}">${paymentText}</span>
+                                </td>
+                                <td>
+                                    ${order.receipt_number ? 
+                                        `<span style="font-family: monospace; background: #f7fafc; padding: 0.25rem 0.5rem; border-radius: 4px; font-size: 0.8rem;">
+                                            ${order.receipt_number}
+                                        </span>` : 
+                                        'N/A'}
+                                </td>
+                                <td>
+                                    <span class="status-badge ${statusClass}">${order.status}</span>
+                                </td>
+                                <td>${new Date(order.created_at).toLocaleDateString()}</td>
+                                <td>
+                                    <button class="action-btn view-btn" onclick="viewOrderDetails(${order.id})">👁️ View</button>
+                                    <button class="action-btn edit-btn" onclick="editOrderStatus(${order.id})">✏️ Status</button>
+                                    ${order.receipt_number ? `<button class="action-btn btn-primary" onclick="viewReceipt(${order.id})">🧾 Receipt</button>` : ''}
+                                </td>
+                            </tr>
+                        `}).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        async function viewOrderDetails(orderId) {
+            try {
+                const response = await fetch(`${CONFIG.backendUrl}/api/admin/orders/${orderId}`, {
+                    credentials: 'include'
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Failed to fetch order details');
+                }
+                
+                const order = await response.json();
+                showOrderDetails(order);
+                
+            } catch (error) {
+                console.error('Error fetching order details:', error);
+                showNotification('❌ Error loading order details', 'error');
+            }
+        }
+
+        function showOrderDetails(order) {
+            const modal = document.getElementById('orderDetailsModal');
+            const content = document.getElementById('orderDetailsContent');
+            
+            // Format items for display
+            const itemsHtml = order.items && order.items.length > 0 ? order.items.map(item => {
+                const product = item.product || {};
+                return `
+                    <div class="order-item">
+                        ${product.image_url ? `<img src="${product.image_url}" alt="${product.name}" onerror="this.style.display='none'">` : ''}
+                        <div class="order-item-info">
+                            <div class="order-item-name">${product.name || 'Unknown Product'}</div>
+                            <div class="order-item-details">
+                                Quantity: ${item.quantity} | Price: $${(product.price || 0).toFixed(2)} | Total: $${((product.price || 0) * item.quantity).toFixed(2)}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('') : '<p>No items found</p>';
+
+            // Calculate totals
+            const subtotal = order.items ? order.items.reduce((sum, item) => {
+                const product = item.product || {};
+                return sum + (product.price || 0) * item.quantity;
+            }, 0) : 0;
+            const shipping = 19.99;
+            const tax = subtotal * 0.1;
+            const total = subtotal + shipping + tax;
+
+            content.innerHTML = `
+                <div class="order-details-grid">
+                    <div class="order-section">
+                        <h4>📦 Order Information</h4>
+                        <p><strong>Order ID:</strong> #${order.id}</p>
+                        <p><strong>Customer Email:</strong> ${order.user_email}</p>
+                        <p><strong>Order Type:</strong> ${order.order_type}</p>
+                        <p><strong>Status:</strong> <span class="status-badge status-${order.status}">${order.status}</span></p>
+                        <p><strong>Created:</strong> ${new Date(order.created_at).toLocaleString()}</p>
+                    </div>
+
+                    <div class="order-section">
+                        <h4>💳 Payment Information</h4>
+                        <p><strong>Method:</strong> 
+                            <span class="payment-badge ${order.payment_method === 'chapa' ? 'payment-card' : 'payment-cash'}">
+                                ${order.payment_method === 'chapa' ? '💳 Chapa' : '—'}
+                            </span>
+                        </p>
+                        <p><strong>Status:</strong> ${order.payment_status}</p>
+                        ${order.receipt_number ? `<p><strong>Receipt:</strong> ${order.receipt_number}</p>` : ''}
+                        ${order.transaction_id ? `<p><strong>Transaction ID:</strong> ${order.transaction_id}</p>` : ''}
+                    </div>
+                </div>
+
+                ${order.shipping_address ? `
+                <div class="order-section">
+                    <h4>🏠 Shipping Address</h4>
+                    <div class="address-info">
+                        <p><strong>${order.shipping_first_name} ${order.shipping_last_name}</strong></p>
+                        <p>${order.shipping_address}</p>
+                        <p>${order.shipping_city}, ${order.shipping_state} ${order.shipping_zip_code}</p>
+                        <p>${order.shipping_country}</p>
+                        ${order.shipping_phone ? `<p>📞 ${order.shipping_phone}</p>` : ''}
+                    </div>
+                </div>
+                ` : ''}
+
+                <div class="order-section">
+                    <h4>🛍️ Order Items (${order.items ? order.items.length : 0})</h4>
+                    <div class="order-items">
+                        ${itemsHtml}
+                    </div>
+                </div>
+
+                <div class="order-summary">
+                    <h4>💰 Order Summary</h4>
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span>$${subtotal.toFixed(2)}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping:</span>
+                        <span>$${shipping.toFixed(2)}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax (10%):</span>
+                        <span>$${tax.toFixed(2)}</span>
+                    </div>
+                    <div class="summary-row summary-total">
+                        <span>Total:</span>
+                        <span>$${total.toFixed(2)}</span>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('orderDetailsTitle').textContent = `📋 Order #${order.id} Details`;
+            modal.style.display = 'block';
+        }
+
+        async function viewReceipt(orderId) {
+            try {
+                const response = await fetch(`${CONFIG.backendUrl}/api/admin/orders/${orderId}/receipt`, {
+                    credentials: 'include'
+                });
+                
+                if (!response.ok) {
+                    throw new Error('Failed to fetch receipt');
+                }
+                
+                const receipt = await response.json();
+                showReceipt(receipt);
+                
+            } catch (error) {
+                console.error('Error fetching receipt:', error);
+                showNotification('❌ Error loading receipt', 'error');
+            }
+        }
+
+        function showReceipt(receipt) {
+            const modal = document.getElementById('receiptModal');
+            const content = document.getElementById('receiptContent');
+            
+            content.innerHTML = `
+                <div class="receipt-info">
+                    <h4 style="color: white; margin: 0;">🧾 Electronoid Receipt</h4>
+                    <p style="color: white; margin: 0.5rem 0 0 0;">
+                        <strong>Receipt #:</strong> ${receipt.receipt_number}<br>
+                        <strong>Date:</strong> ${new Date(receipt.order_date).toLocaleString()}
+                    </p>
+                </div>
+
+                <div class="order-section">
+                    <h4>👤 Customer Information</h4>
+                    <p><strong>Name:</strong> ${receipt.customer_name}</p>
+                    <p><strong>Email:</strong> ${receipt.customer_email}</p>
+                </div>
+
+                ${receipt.shipping_address ? `
+                <div class="order-section">
+                    <h4>🏠 Shipping Address</h4>
+                    <div class="address-info">
+                        <p>${receipt.shipping_address.address}</p>
+                        <p>${receipt.shipping_address.city}, ${receipt.shipping_address.state} ${receipt.shipping_address.zipCode}</p>
+                        <p>${receipt.shipping_address.country}</p>
+                        ${receipt.shipping_address.phone ? `<p>📞 ${receipt.shipping_address.phone}</p>` : ''}
+                    </div>
+                </div>
+                ` : ''}
+
+                <div class="order-section">
+                    <h4>💳 Payment Details</h4>
+                    <p><strong>Method:</strong> 
+                        <span class="payment-badge ${receipt.payment_method === 'chapa' ? 'payment-card' : 'payment-cash'}">
+                            ${receipt.payment_method === 'chapa' ? '💳 Chapa' : '—'}
+                        </span>
+                    </p>
+                    <p><strong>Status:</strong> ${receipt.payment_status}</p>
+                    ${receipt.transaction_id ? `<p><strong>Transaction ID:</strong> ${receipt.transaction_id}</p>` : ''}
+                </div>
+
+                <div class="order-section">
+                    <h4>🛍️ Purchased Items</h4>
+                    <div class="order-items">
+                        ${receipt.items && receipt.items.length > 0 ? receipt.items.map(item => {
+                            const product = item.product || {};
+                            return `
+                                <div class="order-item">
+                                    ${product.image_url ? `<img src="${product.image_url}" alt="${product.name}" onerror="this.style.display='none'">` : ''}
+                                    <div class="order-item-info">
+                                        <div class="order-item-name">${product.name || 'Unknown Product'}</div>
+                                        <div class="order-item-details">
+                                            Quantity: ${item.quantity} × $${(product.price || 0).toFixed(2)} = $${((product.price || 0) * item.quantity).toFixed(2)}
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('') : '<p>No items found</p>'}
+                    </div>
+                </div>
+
+                <div class="order-summary">
+                    <h4>💰 Order Summary</h4>
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span>$${receipt.totals.subtotal.toFixed(2)}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Shipping:</span>
+                        <span>$${receipt.totals.shipping.toFixed(2)}</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Tax:</span>
+                        <span>$${receipt.totals.tax.toFixed(2)}</span>
+                    </div>
+                    <div class="summary-row summary-total">
+                        <span>Total Amount:</span>
+                        <span>$${receipt.totals.total.toFixed(2)}</span>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem; padding: 1rem; background: #f7fafc; border-radius: 6px;">
+                    <p style="color: #718096; font-size: 0.9rem;">
+                        Thank you for shopping with Electronoid!<br>
+                        For any questions, contact support@electronoid.com
+                    </p>
+                </div>
+            `;
+
+            modal.style.display = 'block';
+        }
+
+        async function editOrderStatus(orderId) {
+            const order = allOrders.find(o => o.id == orderId);
+            if (order) {
+                const newStatus = prompt('Enter new status (created, pending, completed, cancelled):', order.status);
+                if (newStatus && newStatus !== order.status) {
+                    try {
+                        const response = await fetch(`${CONFIG.backendUrl}/api/admin/orders/${orderId}`, {
+                            method: 'PATCH',
+                            headers: {
+                                'Content-Type': 'application/json',
+                            },
+                            credentials: 'include',
+                            body: JSON.stringify({ status: newStatus })
+                        });
+                        
+                        if (response.ok) {
+                            await loadOrders();
+                            showNotification('✅ Order status updated successfully!', 'success');
+                        } else {
+                            showNotification('❌ Error updating order status', 'error');
+                        }
+                    } catch (error) {
+                        console.error('Error updating order:', error);
+                        showNotification('❌ Error updating order status', 'error');
+                    }
+                }
+            }
+        }
+
+        function filterOrders() {
+            const statusFilter = document.getElementById('orderFilter').value;
+            const paymentFilter = document.getElementById('paymentFilter').value;
+            let filteredOrders = allOrders;
+            
+            if (statusFilter !== 'all') {
+                filteredOrders = filteredOrders.filter(order => order.status === statusFilter);
+            }
+            
+            if (paymentFilter !== 'all') {
+                filteredOrders = filteredOrders.filter(order => order.payment_method === paymentFilter);
+            }
+            
+            displayOrders(filteredOrders);
+        }
+
+        function searchOrders() {
+            const searchTerm = document.getElementById('orderSearch').value.toLowerCase();
+            const filteredOrders = allOrders.filter(order => 
+                order.user_email.toLowerCase().includes(searchTerm) ||
+                (order.receipt_number && order.receipt_number.toLowerCase().includes(searchTerm)) ||
+                (order.shipping_first_name && order.shipping_first_name.toLowerCase().includes(searchTerm)) ||
+                (order.shipping_last_name && order.shipping_last_name.toLowerCase().includes(searchTerm))
+            );
+            displayOrders(filteredOrders);
+        }
+
+        // Deals Management Functions
+        async function loadDeals() {
+            try {
+                const response = await fetch(CONFIG.backendUrl + '/api/admin/products', {
+                    credentials: 'include'
+                });
+                
+                if (!response.ok) throw new Error('Failed to fetch products');
+                
+                const products = await response.json();
+                // Filter products that are on deal
+                allDeals = products.filter(product => product.is_on_deal);
+                displayDeals(allDeals);
+                
+            } catch (error) {
+                console.error('Error loading deals:', error);
+                document.getElementById('dealsTable').innerHTML = `
+                    <div class="error">
+                        ❌ Error loading deals: ${error.message}
+                        <button onclick="loadDeals()" class="btn-primary" style="margin-top: 0.5rem;">
+                            🔄 Retry
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function displayDeals(deals) {
+            const table = document.getElementById('dealsTable');
+            
+            if (!deals || deals.length === 0) {
+                table.innerHTML = `
+                    <div class="success">
+                        <p>📝 No active deals found.</p>
+                        <p>Add deals by editing products and enabling "On Special Deal" or use the "Create Deal" button above.</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            table.innerHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Product Name</th>
+                            <th>Original Price</th>
+                            <th>Discount %</th>
+                            <th>Deal Price</th>
+                            <th>Stock</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${deals.map(deal => {
+                            const dealPrice = deal.price * (1 - (deal.discount_percent / 100));
+                            const savings = deal.price - dealPrice;
+                            return `
+                            <tr class="deal-card">
+                                <td>${deal.id}</td>
+                                <td><strong>${deal.name}</strong></td>
+                                <td>
+                                    <span style="text-decoration: line-through; color: #999;">$${deal.price}</span>
+                                </td>
+                                <td>
+                                    <span class="discount-tag">-${deal.discount_percent}%</span>
+                                </td>
+                                <td class="deal-price">$${dealPrice.toFixed(2)}</td>
+                                <td>${deal.stock_quantity}</td>
+                                <td>
+                                    <button class="action-btn edit-btn" onclick="editProduct(${deal.id})">✏️ Edit</button>
+                                    <button class="action-btn delete-btn" onclick="removeDeal(${deal.id})">❌ Remove Deal</button>
+                                </td>
+                            </tr>
+                        `}).join('')}
+                    </tbody>
+                </table>
+                <div style="margin-top: 1rem; padding: 1rem; background: #f0fff4; border-radius: 6px; border-left: 4px solid #38a169;">
+                    <strong>💰 Total Active Deals: ${deals.length}</strong>
+                </div>
+            `;
+        }
+
+        function filterDeals() {
+            const filter = document.getElementById('dealFilter').value;
+            let filteredDeals = allDeals;
+            
+            if (filter === 'active') {
+                filteredDeals = allDeals.filter(deal => deal.is_on_deal);
+            } else if (filter === 'inactive') {
+                // For now, we only show active deals since we're filtering from products
+                filteredDeals = [];
+            }
+            
+            displayDeals(filteredDeals);
+        }
+
+        function searchDeals() {
+            const searchTerm = document.getElementById('dealSearch').value.toLowerCase();
+            const filteredDeals = allDeals.filter(deal => 
+                deal.name.toLowerCase().includes(searchTerm)
+            );
+            displayDeals(filteredDeals);
+        }
+
+        function openDealModal() {
+            const modal = document.getElementById('dealModal');
+            const productSelect = document.getElementById('dealProductSelect');
+            
+            // Populate products that are not already on deal
+            productSelect.innerHTML = '<option value="">📦 Select Product</option>';
+            allProducts.filter(product => !product.is_on_deal).forEach(product => {
+                productSelect.innerHTML += `<option value="${product.id}" data-price="${product.price}">${product.name} - $${product.price}</option>`;
+            });
+            
+            document.getElementById('dealModalTitle').textContent = '🔥 Create Deal';
+            document.getElementById('dealForm').reset();
+            document.getElementById('dealPricePreview').textContent = 'Select a product to see deal price';
+            document.getElementById('dealIsActive').checked = true;
+            
+            modal.style.display = 'block';
+        }
+
+        function updateDealPricePreview() {
+            const productSelect = document.getElementById('dealProductSelect');
+            const discountInput = document.getElementById('dealDiscount');
+            const previewElement = document.getElementById('dealPricePreview');
+            
+            const selectedOption = productSelect.options[productSelect.selectedIndex];
+            const originalPrice = parseFloat(selectedOption.getAttribute('data-price'));
+            const discount = parseFloat(discountInput.value) || 0;
+            
+            if (originalPrice && discount > 0) {
+                const dealPrice = originalPrice * (1 - (discount / 100));
+                const savings = originalPrice - dealPrice;
+                previewElement.innerHTML = `
+                    <div style="color: #2d3748;">
+                        <div>Original: <span style="text-decoration: line-through;">$${originalPrice.toFixed(2)}</span></div>
+                        <div>Discount: <span style="color: #2ecc71;">-${discount}%</span></div>
+                        <div style="font-size: 1.2rem; color: #e74c3c; margin-top: 0.5rem;">
+                            Deal Price: <strong>$${dealPrice.toFixed(2)}</strong>
+                        </div>
+                        <div style="color: #718096; font-size: 0.9rem;">
+                            You save: $${savings.toFixed(2)}
+                        </div>
+                    </div>
+                `;
+            } else {
+                previewElement.textContent = 'Select a product and enter discount to see deal price';
+            }
+        }
+
+        async function handleDealSubmit(e) {
+            e.preventDefault();
+            console.log('Deal form submitted');
+            
+            const productId = document.getElementById('dealProductSelect').value;
+            const discount = parseFloat(document.getElementById('dealDiscount').value);
+            const isActive = document.getElementById('dealIsActive').checked;
+            
+            if (!productId || !discount) {
+                showNotification('❌ Please select a product and enter discount percentage', 'error');
+                return;
+            }
+            
+            const dealData = {
+                is_on_deal: isActive,
+                discount_percent: discount
+            };
+            
+            try {
+                const response = await fetch(`${CONFIG.backendUrl}/api/admin/products/${productId}`, {
+                    method: 'PATCH',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    credentials: 'include',
+                    body: JSON.stringify(dealData)
+                });
+                
+                if (response.ok) {
+                    document.getElementById('dealModal').style.display = 'none';
+                    await loadProductsAdmin();
+                    await loadDeals();
+                    await loadDashboardStats();
+                    showNotification('✅ Deal created successfully!', 'success');
+                } else {
+                    const error = await response.json();
+                    showNotification('❌ Error creating deal: ' + (error.error || 'Unknown error'), 'error');
+                }
+            } catch (error) {
+                console.error('Error creating deal:', error);
+                showNotification('❌ Error creating deal. Check console for details.', 'error');
+            }
+        }
+
+        async function removeDeal(productId) {
+            if (confirm('❌ Are you sure you want to remove this deal?')) {
+                try {
+                    const dealData = {
+                        is_on_deal: false,
+                        discount_percent: 0
+                    };
+                    
+                    const response = await fetch(`${CONFIG.backendUrl}/api/admin/products/${productId}`, {
+                        method: 'PATCH',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        credentials: 'include',
+                        body: JSON.stringify(dealData)
+                    });
+                    
+                    if (response.ok) {
+                        await loadProductsAdmin();
+                        await loadDeals();
+                        await loadDashboardStats();
+                        showNotification('✅ Deal removed successfully!', 'success');
+                    } else {
+                        showNotification('❌ Error removing deal', 'error');
+                    }
+                } catch (error) {
+                    console.error('Error removing deal:', error);
+                    showNotification('❌ Error removing deal. Check console for details.', 'error');
+                }
+            }
+        }
+
+        // Contact Messages Functions
+        async function loadMessages() {
+            try {
+                const response = await fetch(CONFIG.backendUrl + '/api/admin/contact-messages', {
+                    credentials: 'include'
+                });
+                
+                if (response.ok) {
+                    allMessages = await response.json();
+                    displayMessages(allMessages);
+                }
+            } catch (error) {
+                console.error('Error loading messages:', error);
+                document.getElementById('messagesTable').innerHTML = `
+                    <div class="error">
+                        ❌ Error loading messages: ${error.message}
+                    </div>
+                `;
+            }
+        }
+
+        function displayMessages(messages) {
+            const table = document.getElementById('messagesTable');
+            
+            if (!messages || messages.length === 0) {
+                table.innerHTML = '<div class="success"><p>📝 No contact messages found.</p></div>';
+                return;
+            }
+            
+            table.innerHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Subject</th>
+                            <th>Message</th>
+                            <th>Submitted</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${messages.map(msg => `
+                            <tr>
+                                <td>${msg.id}</td>
+                                <td>${msg.name}</td>
+                                <td>${msg.email}</td>
+                                <td>${msg.subject || 'No subject'}</td>
+                                <td>${msg.message.length > 100 ? msg.message.substring(0, 100) + '...' : msg.message}</td>
+                                <td>${new Date(msg.submitted_at).toLocaleDateString()}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        // Newsletter Functions
+        async function loadNewsletterSubscriptions() {
+            try {
+                const response = await fetch(CONFIG.backendUrl + '/api/admin/newsletter-subscriptions', {
+                    credentials: 'include'
+                });
+                
+                if (response.ok) {
+                    allSubscriptions = await response.json();
+                    displayNewsletterSubscriptions(allSubscriptions);
+                }
+            } catch (error) {
+                console.error('Error loading newsletter subscriptions:', error);
+                document.getElementById('newsletterTable').innerHTML = `
+                    <div class="error">
+                        ❌ Error loading newsletter subscriptions: ${error.message}
+                    </div>
+                `;
+            }
+        }
+
+        function displayNewsletterSubscriptions(subscriptions) {
+            const table = document.getElementById('newsletterTable');
+            
+            if (!subscriptions || subscriptions.length === 0) {
+                table.innerHTML = '<div class="success"><p>📝 No newsletter subscriptions found.</p></div>';
+                return;
+            }
+            
+            table.innerHTML = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Email</th>
+                            <th>Subscribed</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${subscriptions.map(sub => `
+                            <tr>
+                                <td>${sub.id}</td>
+                                <td>${sub.email}</td>
+                                <td>${new Date(sub.subscribed_at).toLocaleDateString()}</td>
+                            </tr>
+                        `).join('')}
+                    </tbody>
+                </table>
+            `;
+        }
+
+        function exportOrders() {
+            if (allOrders.length === 0) {
+                showNotification('❌ No orders to export', 'error');
+                return;
+            }
+            
+            const csvContent = "data:text/csv;charset=utf-8," 
+                + "Order ID,Customer Email,Total,Payment Method,Status,Receipt Number,Created\n"
+                + allOrders.map(order => 
+                    `"${order.id}","${order.user_email}","${order.total_amount}","${order.payment_method}","${order.status}","${order.receipt_number || ''}","${order.created_at}"`
+                ).join("\n");
+            
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "electronoid_orders.csv");
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showNotification('📤 Orders exported successfully!', 'success');
+        }
+
+        // Utility Functions
+        function showNotification(message, type = 'info') {
+            // Create a simple notification
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 1rem 1.5rem;
+                border-radius: 8px;
+                color: white;
+                font-weight: 600;
+                z-index: 10000;
+                animation: slideIn 0.3s ease;
+                ${type === 'success' ? 'background: #38a169;' : 
+                  type === 'error' ? 'background: #e53e3e;' : 
+                  'background: #3182ce;'}
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        async function logout() {
+            if (confirm('🚪 Are you sure you want to logout?')) {
+                try {
+                    await fetch(CONFIG.backendUrl + '/api/auth/logout', {
+                        method: 'POST',
+                        credentials: 'include'
+                    });
+                } catch (error) {
+                    console.error('Logout error:', error);
+                } finally {
+                    window.location.href = '/admin-login.html';
+                }
+            }
+        }
+
+        // Make functions available globally
+        window.editUser = editUser;
+        window.deleteUser = deleteUser;
+        window.editProduct = editProduct;
+        window.deleteProduct = deleteProduct;
+        window.editCategory = editCategory;
+        window.deleteCategory = deleteCategory;
+        window.viewOrderDetails = viewOrderDetails;
+        window.viewReceipt = viewReceipt;
+        window.editOrderStatus = editOrderStatus;
+        window.searchUsers = searchUsers;
+        window.searchProducts = searchProducts;
+        window.loadUsers = loadUsers;
+        window.loadProductsAdmin = loadProductsAdmin;
+        window.loadCategoriesAdmin = loadCategoriesAdmin;
+        window.filterOrders = filterOrders;
+        window.searchOrders = searchOrders;
+        window.exportOrders = exportOrders;
+        window.initializeAdminPanel = initializeAdminPanel;
+        window.closeModal = closeModal;
+        window.openModal = openModal;
+        window.removeDeal = removeDeal;
+        window.filterDeals = filterDeals;
+        window.searchDeals = searchDeals;
+
+        // Update tab switching to load specific data
+        const originalSwitchTab = switchTab;
+        window.switchTab = function(tabName) {
+            originalSwitchTab(tabName);
+            
+            // Load data for specific tabs when they're activated
+            switch(tabName) {
+                case 'categories':
+                    loadCategoriesAdmin();
+                    break;
+                case 'messages':
+                    loadMessages();
+                    break;
+                case 'newsletter':
+                    loadNewsletterSubscriptions();
+                    break;
+                case 'deals':
+                    loadDeals();
+                    break;
+                case 'orders':
+                    loadOrders();
+                    break;
+            }
+        };
+    </script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</body>
+</html>

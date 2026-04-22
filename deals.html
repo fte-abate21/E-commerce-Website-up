@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deals & Offers - Electronics</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="deals.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="index.html">
+                        <h1>Electronics</h1>
+                    </a>
+                </div>
+                
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="categories.html">Categories</a></li>
+                        <li><a href="deals.html" class="active">Deals</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="cart.html">Cart</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header-actions">
+                    <div class="action-icons">
+                        <a href="login.html" aria-label="User Profile"><i class="fas fa-user"></i></a>
+                        <a href="wishlist.html" aria-label="Wishlist"><i class="fas fa-heart"></i></a>
+                        <a href="cart.html" class="cart-icon" aria-label="Shopping Cart">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <button class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <div class="page-header-content">
+                <h1 class="page-title">Deals & Offers</h1>
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a>
+                    <a href="contact.html">Contact</a>
+                    <span>/</span>
+                    <span>Deals</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deals Hero Section -->
+    <section class="deals-hero">
+        <div class="container">
+            <div class="deals-hero-content">
+                <h2>Summer Sale Event</h2>
+                <p>Massive discounts on the latest electronics. Limited time offers - don't miss out!</p>
+                
+                <div class="countdown-timer">
+                    <div class="countdown-item">
+                        <span class="countdown-value" id="hero-days">00</span>
+                        <span class="countdown-label">Days</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-value" id="hero-hours">00</span>
+                        <span class="countdown-label">Hours</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-value" id="hero-minutes">00</span>
+                        <span class="countdown-label">Minutes</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-value" id="hero-seconds">00</span>
+                        <span class="countdown-label">Seconds</span>
+                    </div>
+                </div>
+                
+                <a href="#deals" class="btn btn-primary">View All Deals</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flash Sales Section -->
+    <section class="flash-sales">
+        <div class="container">
+            <div class="flash-header">
+                <div class="flash-title">
+                    <h2>Flash Deals</h2>
+                    <span class="flash-tag">HOT</span>
+                </div>
+                <div class="flash-timer">
+                    <span>Active Flash Deals:</span>
+                    <span id="flash-deals-count">0</span>
+                </div>
+            </div>
+            
+            <!-- Flash Products Container -->
+            <div class="flash-products" id="flash-products">
+                <div class="loading-spinner">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading flash deals...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Deals Section -->
+    <section class="deals-section" id="deals">
+        <div class="container">
+            <h2 class="section-title">Featured Deals</h2>
+            
+            <!-- Deals Grid Container -->
+            <div class="deals-grid" id="deals-grid">
+                <div class="loading-spinner">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading deals...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers -->
+    <section class="special-offers">
+        <div class="container">
+            <h2 class="section-title">Exclusive Member Offers</h2>
+            <div class="offers-grid">
+                <div class="offer-card">
+                    <div class="offer-content">
+                        <h3>VIP Early Access</h3>
+                        <p>Get exclusive early access to all new product launches and flash sales.</p>
+                        <a href="#" class="btn btn-outline">Become a Member</a>
+                    </div>
+                </div>
+                
+                <div class="offer-card">
+                    <div class="offer-content">
+                        <h3>Birthday Discount</h3>
+                        <p>Enjoy a special discount on your birthday as a token of our appreciation.</p>
+                        <a href="#" class="btn btn-outline">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Electronoid</h3>
+                    <p>Your trusted destination for cutting-edge electronics and tech gadgets.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/electronoid" target="_blank" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://www.twitter.com/electronoid" target="_blank" aria-label="Twitter">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="https://www.instagram.com/electronoid" target="_blank" aria-label="Instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://www.youtube.com/electronoid" target="_blank" aria-label="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Shop</h4>
+                    <ul>
+                        <li><a href="products.html">Smartphones</a></li>
+                        <li><a href="products.html">Laptops</a></li>
+                        <li><a href="products.html">Tablets</a></li>
+                        <li><a href="products.html">Headphones</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">Warranty</a></li>
+                        <li><a href="#">Order Status</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i>  Bole27 adiss abeba</li>
+                        <li><i class="fas fa-phone"></i>  (+251)9874142 45</li>
+                        <li><i class="fas fa-envelope"></i> ftalewabate@23electronoid.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025Electronics. All rights reserved.</p>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-amex"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        console.log('🚀 INLINE: Deals JavaScript is starting...');
+
+        const API_BASE_URL = 'http://localhost:5001';
+
+        // Store active timers
+        let dealTimers = new Map();
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('✅ INLINE: DOM loaded - starting initialization');
+            
+            // Load deals from database
+            loadDealsFromDatabase();
+            
+            // Start general countdown timer
+            startHeroCountdown();
+            
+            console.log('✅ INLINE: Initialization complete');
+        });
+
+        // Hero countdown (general summer sale)
+        function startHeroCountdown() {
+            const targetDate = new Date('2025-09-01T00:00:00');
+            
+            function updateHeroCountdown() {
+                const now = new Date();
+                const distance = targetDate.getTime() - now.getTime();
+                
+                if (distance < 0) {
+                    document.getElementById('hero-days').textContent = '00';
+                    document.getElementById('hero-hours').textContent = '00';
+                    document.getElementById('hero-minutes').textContent = '00';
+                    document.getElementById('hero-seconds').textContent = '00';
+                    return;
+                }
+                
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                document.getElementById('hero-days').textContent = days.toString().padStart(2, '0');
+                document.getElementById('hero-hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('hero-minutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('hero-seconds').textContent = seconds.toString().padStart(2, '0');
+            }
+            
+            updateHeroCountdown();
+            setInterval(updateHeroCountdown, 1000);
+        }
+
+        async function loadDealsFromDatabase() {
+            console.log('🔄 INLINE: Loading deals from database...');
+            
+            const flashProducts = document.getElementById('flash-products');
+            const dealsGrid = document.getElementById('deals-grid');
+            
+            // Show loading state
+            if (flashProducts) {
+                flashProducts.innerHTML = `
+                    <div class="loading-spinner">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading flash deals...</p>
+                    </div>
+                `;
+            }
+            
+            if (dealsGrid) {
+                dealsGrid.innerHTML = `
+                    <div class="loading-spinner">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading featured deals...</p>
+                    </div>
+                `;
+            }
+            
+            try {
+                console.log('📡 INLINE: Fetching deals from API...');
+                
+                const response = await fetch(`${API_BASE_URL}/api/deals`);
+                console.log('📡 INLINE: API Response status:', response.status);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+
+                const allDeals = await response.json();
+                console.log('✅ INLINE: Received deals data:', allDeals);
+                
+                if (!allDeals || allDeals.length === 0) {
+                    console.log('📭 INLINE: No deals found in database');
+                    showNoDealsMessage();
+                    return;
+                }
+
+                // Filter active deals (end_date > now)
+                const now = new Date();
+                const activeDeals = allDeals.filter(deal => {
+                    if (!deal.end_date) return false;
+                    const endDate = new Date(deal.end_date);
+                    return endDate > now;
+                });
+
+                console.log('📊 INLINE: Active deals:', activeDeals.length);
+
+                if (activeDeals.length === 0) {
+                    showNoActiveDealsMessage();
+                    return;
+                }
+
+                // Update flash deals count
+                document.getElementById('flash-deals-count').textContent = activeDeals.length;
+
+                // Render the deals
+                renderDeals(activeDeals);
+
+            } catch (error) {
+                console.error('❌ INLINE: Error loading deals:', error);
+                showErrorMessage('Failed to load deals: ' + error.message);
+            }
+        }
+
+        function renderDeals(allDeals) {
+            console.log('🎨 INLINE: Rendering deals...');
+            
+            const flashProducts = document.getElementById('flash-products');
+            const dealsGrid = document.getElementById('deals-grid');
+            
+            // Clear existing timers
+            dealTimers.forEach(timer => clearInterval(timer));
+            dealTimers.clear();
+            
+            if (!allDeals || allDeals.length === 0) {
+                showNoActiveDealsMessage();
+                return;
+            }
+
+            console.log('📊 INLINE: Total active deals to render:', allDeals.length);
+
+            // Separate deals: Flash (ending soon) and Regular
+            const now = new Date();
+            const flashDeals = allDeals.filter(deal => {
+                if (!deal.end_date) return false;
+                const endDate = new Date(deal.end_date);
+                const hoursLeft = (endDate - now) / (1000 * 60 * 60);
+                return hoursLeft <= 48; // Deals ending in 48 hours or less are flash deals
+            });
+
+            const regularDeals = allDeals.filter(deal => {
+                if (!deal.end_date) return false;
+                const endDate = new Date(deal.end_date);
+                const hoursLeft = (endDate - now) / (1000 * 60 * 60);
+                return hoursLeft > 48; // Deals ending in more than 48 hours are regular deals
+            });
+
+            console.log('📊 INLINE: Flash deals:', flashDeals.length, 'Regular deals:', regularDeals.length);
+
+            // Render flash deals
+            if (flashProducts) {
+                if (flashDeals.length > 0) {
+                    flashProducts.innerHTML = '';
+                    flashDeals.forEach(deal => {
+                        const element = createFlashSaleElement(deal);
+                        if (element) {
+                            flashProducts.appendChild(element);
+                        }
+                    });
+                    console.log('✅ INLINE: Flash deals rendered');
+                } else {
+                    flashProducts.innerHTML = `
+                        <div class="no-deals-message">
+                            <i class="fas fa-bolt" style="font-size: 3rem; color: #ddd; margin-bottom: 15px;"></i>
+                            <h3 style="color: #666; margin-bottom: 10px;">No Flash Deals Available</h3>
+                            <p style="color: #888;">Check back soon for flash sales!</p>
+                        </div>
+                    `;
+                }
+            }
+            
+            // Render regular deals
+            if (dealsGrid) {
+                if (regularDeals.length > 0) {
+                    dealsGrid.innerHTML = '';
+                    regularDeals.forEach(deal => {
+                        const element = createDealCardElement(deal);
+                        if (element) {
+                            dealsGrid.appendChild(element);
+                        }
+                    });
+                    console.log('✅ INLINE: Regular deals rendered');
+                } else {
+                    dealsGrid.innerHTML = `
+                        <div class="no-deals-message">
+                            <i class="fas fa-tag" style="font-size: 4rem; color: #ddd; margin-bottom: 20px;"></i>
+                            <h3 style="color: #666; margin-bottom: 10px;">No Featured Deals Available</h3>
+                            <p style="color: #888; margin-bottom: 30px;">Check out our flash deals above!</p>
+                        </div>
+                    `;
+                }
+            }
+            
+            // Initialize add to cart buttons
+            initAddToCartButtons();
+            
+            console.log('✅ INLINE: All deals rendered successfully');
+        }
+
+        function createFlashSaleElement(deal) {
+            try {
+                if (!deal || !deal.product) {
+                    console.error('❌ INLINE: Invalid deal data:', deal);
+                    return null;
+                }
+
+                const product = deal.product;
+                const dealId = deal.id || Math.random().toString(36).substr(2, 9);
+                
+                const div = document.createElement('div');
+                div.className = 'flash-product';
+                div.id = `flash-deal-${dealId}`;
+                div.innerHTML = `
+                    <div class="flash-product-image">
+                        <img src="${product.image_url || 'https://via.placeholder.com/200x200?text=No+Image'}" 
+                             alt="${product.name}"
+                             onerror="this.src='https://via.placeholder.com/200x200?text=No+Image'">
+                        <div class="flash-badge">FLASH SALE</div>
+                        <div class="time-remaining" id="flash-time-${dealId}">Loading...</div>
+                    </div>
+                    <div class="flash-product-info">
+                        <h3>${product.name}</h3>
+                        <div class="flash-product-price">
+                            <span class="flash-current-price">$${typeof deal.deal_price === 'number' ? deal.deal_price.toFixed(2) : '0.00'}</span>
+                            <span class="flash-original-price">$${typeof deal.original_price === 'number' ? deal.original_price.toFixed(2) : '0.00'}</span>
+                        </div>
+                        <div class="discount-badge">${Math.round(deal.discount_percentage || 0)}% OFF</div>
+                        <button class="btn btn-primary add-to-cart" 
+                                data-product-id="${product.id}"
+                                data-product-name="${product.name}"
+                                data-product-price="${deal.deal_price}">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                `;
+                
+                // Start countdown timer for this deal
+                if (deal.end_date) {
+                    startDealCountdown(dealId, deal.end_date, `flash-time-${dealId}`);
+                }
+                
+                return div;
+            } catch (error) {
+                console.error('❌ INLINE: Error creating flash sale element:', error);
+                return null;
+            }
+        }
+
+        function createDealCardElement(deal) {
+            try {
+                if (!deal || !deal.product) {
+                    console.error('❌ INLINE: Invalid deal data:', deal);
+                    return null;
+                }
+
+                const product = deal.product;
+                const dealId = deal.id || Math.random().toString(36).substr(2, 9);
+                
+                const div = document.createElement('div');
+                div.className = 'deal-card';
+                div.id = `deal-${dealId}`;
+                div.innerHTML = `
+                    <div class="deal-badge">${Math.round(deal.discount_percentage || 0)}% OFF</div>
+                    <div class="deal-image">
+                        <img src="${product.image_url || 'https://via.placeholder.com/300x200?text=No+Image'}" 
+                             alt="${product.name}"
+                             onerror="this.src='https://via.placeholder.com/300x200?text=No+Image'">
+                    </div>
+                    <div class="deal-content">
+                        <h3>${product.name}</h3>
+                        <p class="deal-description">${product.description || 'Premium quality product with excellent features.'}</p>
+                        <div class="deal-meta">
+                            <div class="deal-price">
+                                <span class="current-price">$${typeof deal.deal_price === 'number' ? deal.deal_price.toFixed(2) : '0.00'}</span>
+                                <span class="original-price">$${typeof deal.original_price === 'number' ? deal.original_price.toFixed(2) : '0.00'}</span>
+                            </div>
+                            <div class="deal-info">
+                                <span class="discount">Save $${typeof deal.original_price === 'number' && typeof deal.deal_price === 'number' ? (deal.original_price - deal.deal_price).toFixed(2) : '0.00'}</span>
+                                <span class="time-left" id="deal-time-${dealId}">Loading...</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary add-to-cart" 
+                                data-product-id="${product.id}"
+                                data-product-name="${product.name}"
+                                data-product-price="${deal.deal_price}">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                `;
+                
+                // Start countdown timer for this deal
+                if (deal.end_date) {
+                    startDealCountdown(dealId, deal.end_date, `deal-time-${dealId}`);
+                }
+                
+                return div;
+            } catch (error) {
+                console.error('❌ INLINE: Error creating deal card element:', error);
+                return null;
+            }
+        }
+
+        function startDealCountdown(dealId, endDateString, timeElementId) {
+            const endDate = new Date(endDateString);
+            
+            function updateDealCountdown() {
+                const now = new Date();
+                const distance = endDate.getTime() - now.getTime();
+                
+                const timeElement = document.getElementById(timeElementId);
+                if (!timeElement) {
+                    clearInterval(dealTimers.get(dealId));
+                    dealTimers.delete(dealId);
+                    return;
+                }
+                
+                if (distance < 0) {
+                    timeElement.textContent = 'Expired';
+                    timeElement.style.color = '#ef4444';
+                    clearInterval(dealTimers.get(dealId));
+                    dealTimers.delete(dealId);
+                    
+                    // Optional: Remove or disable the deal card
+                    const dealElement = document.getElementById(`deal-${dealId}`) || 
+                                       document.getElementById(`flash-deal-${dealId}`);
+                    if (dealElement) {
+                        dealElement.style.opacity = '0.6';
+                        const addToCartBtn = dealElement.querySelector('.add-to-cart');
+                        if (addToCartBtn) {
+                            addToCartBtn.disabled = true;
+                            addToCartBtn.textContent = 'Deal Expired';
+                        }
+                    }
+                    return;
+                }
+                
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                if (days > 0) {
+                    timeElement.textContent = `${days}d ${hours}h`;
+                } else if (hours > 0) {
+                    timeElement.textContent = `${hours}h ${minutes}m`;
+                } else if (minutes > 0) {
+                    timeElement.textContent = `${minutes}m ${seconds}s`;
+                } else {
+                    timeElement.textContent = `${seconds}s`;
+                    timeElement.style.color = '#ef4444';
+                }
+            }
+            
+            updateDealCountdown();
+            const timer = setInterval(updateDealCountdown, 1000);
+            dealTimers.set(dealId, timer);
+        }
+
+        async function tryAgainLoadDeals() {
+            const flashProducts = document.getElementById('flash-products');
+            const dealsGrid = document.getElementById('deals-grid');
+            if (flashProducts) flashProducts.innerHTML = '<div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i><p>Creating deals...</p></div>';
+            if (dealsGrid) dealsGrid.innerHTML = '<div class="loading-spinner"><i class="fas fa-spinner fa-spin"></i><p>Creating deals...</p></div>';
+            try {
+                await fetch(`${API_BASE_URL}/api/debug/recreate-deals`, { method: 'POST' });
+            } catch (e) { /* ignore */ }
+            loadDealsFromDatabase();
+        }
+
+        function showNoDealsMessage() {
+            const dealsGrid = document.getElementById('deals-grid');
+            const flashProducts = document.getElementById('flash-products');
+            
+            const message = `
+                <div class="no-deals-message" style="text-align: center; padding: 40px; grid-column: 1 / -1;">
+                    <i class="fas fa-tag" style="font-size: 4rem; color: #ddd; margin-bottom: 20px;"></i>
+                    <h3 style="color: #666; margin-bottom: 10px;">No Deals Available</h3>
+                    <p style="color: #888; margin-bottom: 30px;">We're preparing some amazing deals for you. Check back soon!</p>
+                    <button onclick="tryAgainLoadDeals()" class="btn btn-primary">
+                        <i class="fas fa-refresh"></i> Try Again
+                    </button>
+                </div>
+            `;
+            
+            if (dealsGrid) dealsGrid.innerHTML = message;
+            if (flashProducts) flashProducts.innerHTML = message;
+        }
+
+        function showNoActiveDealsMessage() {
+            const dealsGrid = document.getElementById('deals-grid');
+            const flashProducts = document.getElementById('flash-products');
+            
+            const message = `
+                <div class="no-deals-message" style="text-align: center; padding: 40px; grid-column: 1 / -1;">
+                    <i class="fas fa-clock" style="font-size: 4rem; color: #ddd; margin-bottom: 20px;"></i>
+                    <h3 style="color: #666; margin-bottom: 10px;">No Active Deals Available</h3>
+                    <p style="color: #888; margin-bottom: 30px;">All current deals have ended. Check back soon for new offers!</p>
+                    <button onclick="tryAgainLoadDeals()" class="btn btn-primary">
+                        <i class="fas fa-refresh"></i> Check for New Deals
+                    </button>
+                </div>
+            `;
+            
+            if (dealsGrid) dealsGrid.innerHTML = message;
+            if (flashProducts) flashProducts.innerHTML = message;
+        }
+
+        function showErrorMessage(message) {
+            const dealsGrid = document.getElementById('deals-grid');
+            const flashProducts = document.getElementById('flash-products');
+            
+            const errorHTML = `
+                <div class="error-message" style="text-align: center; padding: 40px; grid-column: 1 / -1;">
+                    <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #e74c3c; margin-bottom: 15px;"></i>
+                    <h3 style="color: #c0392b; margin-bottom: 10px;">Connection Error</h3>
+                    <p style="color: #e74c3c; margin-bottom: 20px;">${message}</p>
+                    <div style="margin-bottom: 20px;">
+                        <p style="color: #666; font-size: 0.9rem;">Make sure your backend server is running:</p>
+                        <code style="background: #f8f9fa; padding: 10px; border-radius: 5px; display: block; margin: 10px 0;">
+                            python app.py
+                        </code>
+                    </div>
+                    <button onclick="loadDealsFromDatabase()" class="btn btn-primary">
+                        <i class="fas fa-refresh"></i> Try Again
+                    </button>
+                </div>
+            `;
+            
+            if (dealsGrid) dealsGrid.innerHTML = errorHTML;
+            if (flashProducts) flashProducts.innerHTML = errorHTML;
+        }
+
+        function initAddToCartButtons() {
+            console.log('🛒 INLINE: Initializing add to cart buttons...');
+            
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('add-to-cart') || e.target.closest('.add-to-cart')) {
+                    e.preventDefault();
+                    const button = e.target.classList.contains('add-to-cart') ? e.target : e.target.closest('.add-to-cart');
+                    
+                    const productId = button.dataset.productId;
+                    const productName = button.dataset.productName;
+                    const productPrice = button.dataset.productPrice;
+                    
+                    console.log('🛒 INLINE: Adding to cart:', productName, 'ID:', productId);
+                    
+                    // Add loading state
+                    const originalText = button.innerHTML;
+                    button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Adding...';
+                    button.disabled = true;
+                    
+                    // Actually add to cart via API
+                    addToCart(productId, productName, productPrice).then(success => {
+                        if (success) {
+                            button.style.backgroundColor = '#10b981';
+                            button.innerHTML = '<i class="fas fa-check"></i> Added!';
+                            
+                            setTimeout(() => {
+                                button.style.backgroundColor = '';
+                                button.innerHTML = originalText;
+                                button.disabled = false;
+                            }, 2000);
+                        } else {
+                            button.innerHTML = originalText;
+                            button.disabled = false;
+                        }
+                    });
+                }
+            });
+        }
+
+        async function addToCart(productId, productName, price, quantity = 1) {
+            try {
+                console.log(`🛒 INLINE: Adding to cart via API: ${productName} (ID: ${productId})`);
+                
+                const response = await fetch(`${API_BASE_URL}/api/cart/items`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        product_id: parseInt(productId),
+                        quantity: parseInt(quantity)
+                    })
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    console.log('✅ INLINE: Successfully added to cart:', result);
+                    await updateCartCount();
+                    showNotification(`✅ ${productName} added to cart!`, 'success');
+                    return true;
+                } else {
+                    console.error('❌ INLINE: Add to cart error:', result);
+                    showNotification(`❌ ${result.error || 'Failed to add to cart'}`, 'error');
+                    return false;
+                }
+                
+            } catch (error) {
+                console.error('❌ INLINE: Network error:', error);
+                showNotification('❌ Network error. Please check if backend is running.', 'error');
+                return false;
+            }
+        }
+
+        async function updateCartCount() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/cart`);
+                
+                if (response.ok) {
+                    const cartData = await response.json();
+                    const totalItems = cartData.item_count || 0;
+                    
+                    // Update all cart count elements on the page
+                    document.querySelectorAll('.cart-count').forEach(element => {
+                        element.textContent = totalItems;
+                    });
+                    
+                    console.log('🛒 INLINE: Cart count updated:', totalItems);
+                }
+            } catch (error) {
+                console.error('❌ INLINE: Error updating cart count:', error);
+            }
+        }
+
+        function showNotification(message, type = 'info') {
+            // Remove existing notifications
+            const existingNotifications = document.querySelectorAll('.notification');
+            existingNotifications.forEach(n => n.remove());
+            
+            const notification = document.createElement('div');
+            notification.className = `notification notification-${type}`;
+            notification.innerHTML = `
+                <span>${message}</span>
+                <button class="notification-close">&times;</button>
+            `;
+            
+            // Add basic notification styles
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                padding: 15px 20px;
+                border-radius: 8px;
+                color: white;
+                z-index: 10000;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                min-width: 300px;
+                box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+                transform: translateX(400px);
+                transition: transform 0.3s ease;
+                font-weight: 500;
+                background: ${type === 'success' ? '#10b981' : type === 'error' ? '#ef4444' : '#3b82f6'};
+            `;
+            
+            document.body.appendChild(notification);
+            
+            // Animate in
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // Close button
+            notification.querySelector('.notification-close').addEventListener('click', () => {
+                notification.style.transform = 'translateX(400px)';
+                setTimeout(() => notification.remove(), 300);
+            });
+            
+            // Auto remove after 4 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.style.transform = 'translateX(400px)';
+                    setTimeout(() => notification.remove(), 300);
+                }
+            }, 4000);
+        }
+
+        // Make functions globally available
+        window.loadDealsFromDatabase = loadDealsFromDatabase;
+        window.tryAgainLoadDeals = tryAgainLoadDeals;
+        window.addToCart = addToCart;
+
+        console.log('✅ INLINE: All JavaScript functions defined');
+    </script>
+    <script src="/deals.js"></script>
+</body>
+</html>
